@@ -7,8 +7,8 @@
     <meta property="og:title" content="FatBoy Smoke House — Real Smoke. Real Flavor." />
     <meta property="og:description" content="Carnes defumadas lentamente em lenha frutífera, burgers suculentos e a cultura texana em Quiririm, Taubaté." />
     <meta property="og:image" content="/img/hero-mesa-bbq.webp" />
-    <link rel="preload" href="/models/burger.glb" as="fetch" type="model/gltf-binary" crossorigin media="(min-width: 768px)" />
-    <link rel="preload" href="/models/burger-mobile.glb" as="fetch" type="model/gltf-binary" crossorigin media="(max-width: 767px)" />
+    <link rel="preload" href="/img/hero-fat-bacon.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" href="/img/hero-fat-bacon-sm.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -57,8 +57,17 @@
               <span class="line l2"><span>Real Flavor<span class="dot">.</span></span></span>
             </h1>
           </div>
-          <div class="hero__fallback"><img src="/img/hero-mesa-bbq.webp" alt="" /></div>
-          <div class="hero__canvas" aria-hidden="true"></div>
+          <div class="hero__burger" data-hero-burger>
+            <div class="hb-glow" aria-hidden="true"></div>
+            <div class="hb-move">
+              <div class="hb-tilt">
+                <div class="hb-float" data-hb-slides>
+                  <img class="hb-slide is-active" src="/img/hero-fat-bacon.webp" srcset="/img/hero-fat-bacon-sm.webp 640w, /img/hero-fat-bacon.webp 1100w" sizes="(max-width: 767px) 78vw, 46vw" alt="Fat Bacon, burger do FatBoy com carne angus defumada, queijo e bacon" width="1100" height="837" fetchpriority="high" />
+                </div>
+              </div>
+              <div class="hb-shadow" aria-hidden="true"></div>
+            </div>
+          </div>
           <div class="hero__content">
             <div class="hero__meta">
               <div class="hero__intro">
@@ -69,9 +78,17 @@
                 <a class="btn" href="/cardapio.html" data-magnetic>Explorar cardápio <i data-icon="arrow" class="ico-arrow"></i></a>
                 <a class="btn btn--ghost" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Fazer reserva</a>
               </div>
+              <div class="hero__side">
+              <div class="hb-caption" aria-live="polite">
+                <span class="hb-count"><b data-hb-index>01</b> / <span data-hb-total>05</span></span>
+                <a class="hb-name" href="/cardapio.html#burgers" data-hb-link><span data-hb-name>Fat Bacon</span></a>
+                <span class="hb-price" data-hb-price>R$ 40</span>
+                <div class="hb-dots" role="tablist" aria-label="Escolher burger" data-hb-dots></div>
+              </div>
               <div class="hero__scroll" aria-hidden="true">
                 <span class="hero__badge"><span class="status-dot" data-open-dot></span><span data-open-label>Qui a Dom</span></span>
                 <span class="line-anim"></span> Role
+              </div>
               </div>
             </div>
           </div>

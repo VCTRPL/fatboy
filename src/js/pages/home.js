@@ -3,6 +3,7 @@ import { categories, itemsOf, lojinha, img } from '../../data/menu.js';
 import { events, isPast } from '../../data/events.js';
 import { site, fmtTime } from '../../data/site.js';
 import { icon } from '../icons.js';
+import { createHeroBurger } from '../heroBurger.js';
 
 const mobile = matchMedia('(max-width: 767px)').matches;
 const { revealPage } = initCore();
@@ -154,33 +155,6 @@ function initRail() {
 }
 
 /* ======================= Hero ======================= */
-async function initHero(loader) {
-  const stage = document.querySelector('.hero__stage');
-  const container = document.querySelector('.hero__canvas');
-  const bar = loader?.querySelector('.loader__bar span');
-  const setBar = (v) => bar && (bar.style.transform = `scaleX(${v})`);
-  let hero3d = null;
-
-  const { webglAvailable, createHero3D } = await import('../hero3d.js');
-  if (webglAvailable()) {
-    try {
-      hero3d = await Promise.race([
-        createHero3D(container, { mobile, reduced, onProgress: (v) => setBar(0.15 + v * 0.8) }),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000)),
-      ]);
-    } catch (err) {
-      console.warn('Hero 3D indisponível, usando fallback.', err);
-      document.documentElement.classList.add('no-webgl');
-    }
-  } else {
-    document.documentElement.classList.add('no-webgl');
-  }
-  setBar(1);
-  return hero3d;
-}
-
-const heroRef = { current: null };
-
 function heroScroll() {
   if (reduced) return;
   const title = document.querySelector('.hero__title');
@@ -198,30 +172,30 @@ function heroScroll() {
       pin: '.hero__stage',
       scrub: 0.6,
       anticipatePin: 1,
-      onUpdate: (self) => heroRef.current?.setScroll(self.progress),
     },
   });
   st.fromTo(l1, { xPercent: 0, opacity: 1 }, { xPercent: -38, opacity: 0.08, ease: 'none', immediateRender: false }, 0)
     .fromTo(l2, { xPercent: 0, opacity: 1 }, { xPercent: 38, opacity: 0.08, ease: 'none', immediateRender: false }, 0)
     .fromTo(meta, { y: 0, opacity: 1 }, { y: -40, opacity: 0, ease: 'none', duration: 0.5, immediateRender: false }, 0)
     .fromTo(bgWord, { scale: 1, opacity: 1 }, { scale: 0.85, opacity: 0.4, ease: 'none', immediateRender: false }, 0)
-    .fromTo(statement, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.45 }, 0.45);
+    .fromTo(statement, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.45 }, 0.45)
+    .fromTo('[data-hero-burger]', { xPercent: 0, yPercent: 0, scale: 1, rotation: 0 }, {
+      xPercent: mobile ? 0 : 62, yPercent: mobile ? -14 : -6, scale: mobile ? 0.78 : 0.8, rotation: mobile ? 0 : -8,
+      ease: 'none', immediateRender: false,
+    }, 0)
+    .to('.hb-caption', { opacity: 0, y: -30, ease: 'none', duration: 0.4 }, 0);
 }
 
-function heroIntro(hero3d) {
-  heroRef.current = hero3d;
+function heroIntro(hero) {
   if (!reduced) {
     const title = document.querySelector('.hero__title');
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.from([title.querySelector('.l1 > span'), title.querySelector('.l2 > span')], { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.15)
-      .from(document.querySelector('.hero__meta').children, { y: 30, opacity: 0, duration: 1.1, stagger: 0.1 }, 0.55)
+      .from(document.querySelector('.hero__intro'), { y: 30, opacity: 0, duration: 1.1 }, 0.55)
+      .from(document.querySelector('.hero__ctas'), { y: 30, opacity: 0, duration: 1.1 }, 0.65)
       .from(document.querySelector('.hero__bg-word'), { scale: 1.2, opacity: 0, duration: 2.2 }, 0);
   }
-  hero3d?.playIntro();
-  if (hero3d && scrollY > 0) {
-    const t = ScrollTrigger.getAll().find((x) => x.pin?.classList?.contains('hero__stage'));
-    if (t) hero3d.setScroll(t.progress);
-  }
+  hero.playIntro();
 }
 
 /* ======================= Demais animações ======================= */
@@ -343,12 +317,18 @@ initBBQ();
 initReveals();
 
 const loader = document.querySelector('.loader');
-const minDelay = new Promise((r) => setTimeout(r, reduced ? 0 : 900));
-const hero3d = await initHero(loader);
-await minDelay;
+const bar = loader?.querySelector('.loader__bar span');
+const hero = createHeroBurger({ reduced, mobile });
+if (bar) bar.style.transform = 'scaleX(.35)';
+await Promise.race([
+  Promise.all([hero.ready, new Promise((r) => setTimeout(r, reduced ? 0 : 700))]),
+  new Promise((r) => setTimeout(r, 4000)),
+]);
+if (bar) bar.style.transform = 'scaleX(1)';
+await new Promise((r) => setTimeout(r, reduced ? 0 : 250));
 loader?.classList.add('is-done');
 revealPage();
-heroIntro(hero3d);
+heroIntro(hero);
 ScrollTrigger.refresh();
 
 // chegada via âncora (/#contato vindo de outra página)
