@@ -15,7 +15,7 @@
       <a href="/#contato">Contato</a>
     </nav>
     <a class="btn btn--sm header-cta" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic>
-      <i data-icon="whatsapp"></i> Reservas
+      <i data-icon="whatsapp"></i> Reservar mesa
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile">
       <span class="lbl">Menu</span><span class="bars" aria-hidden="true"></span>
@@ -25,15 +25,15 @@
 
 <div class="mobile-menu" id="menu-mobile" aria-hidden="true">
   <canvas class="smoke-canvas" data-smoke="10" aria-hidden="true"></canvas>
-  <nav aria-label="Menu mobile" style="position:relative;z-index:2">
+  <nav aria-label="Menu mobile">
     <a href="/"><small>01</small>Home</a>
     <a href="/cardapio.html"><small>02</small>Cardápio</a>
     <a href="/#experiencia"><small>03</small>Experiência</a>
     <a href="/#programacao"><small>04</small>Programação</a>
     <a href="/#contato"><small>05</small>Contato</a>
   </nav>
-  <div class="mobile-menu__foot" style="position:relative;z-index:2">
-    <a class="btn btn--block" href="{{reservaUrl}}" target="_blank" rel="noopener"><i data-icon="whatsapp"></i> Reservar pelo WhatsApp</a>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--block" href="{{reservaUrl}}" target="_blank" rel="noopener"><i data-icon="whatsapp"></i> Reservar mesa</a>
     <a href="{{phoneHref}}"><i data-icon="phone"></i> {{phone}} (reservas)</a>
     <a href="{{directionsUrl}}" target="_blank" rel="noopener"><i data-icon="pin"></i> {{street}} — {{district}}, {{city}}</a>
     <a href="{{instagram}}" target="_blank" rel="noopener"><i data-icon="instagram"></i> {{instagramHandle}}</a>

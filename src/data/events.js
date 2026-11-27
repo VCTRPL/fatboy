@@ -18,6 +18,10 @@ export const events = [
     description:
       'Curso 100% prático: você irá aprender todas as técnicas com a mão na massa. Inscrições abertas — garanta sua vaga.',
     tags: ['Workshop', 'Mão na massa', 'Vagas limitadas'],
+    // textos usados automaticamente depois que a data passa
+    descriptionPast:
+      'Curso 100% prático: todas as técnicas de American Barbecue com a mão na massa. Esta edição já aconteceu — fale com a gente para saber da próxima turma.',
+    tagsPast: ['Workshop', 'Mão na massa'],
     cta: { label: 'Ver mais', href: WA('Olá, gostaria de saber mais sobre o curso...') },
     ctaPast: { label: 'Quero saber da próxima turma', href: WA('Olá, gostaria de saber mais sobre o curso...') },
   },

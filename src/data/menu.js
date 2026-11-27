@@ -96,7 +96,7 @@ export const categories = [
   {
     id: 'kids',
     title: 'Prato Kids',
-    short: 'Kids',
+    short: 'Prato Kids',
     icon: 'kid',
     cover: 'prato-kids',
     items: [
@@ -206,7 +206,7 @@ export const categories = [
   {
     id: 'vinhos',
     title: 'Vinhos',
-    short: 'Vinho',
+    short: 'Vinhos',
     icon: 'wine',
     list: {
       title: 'Taça de vinho',

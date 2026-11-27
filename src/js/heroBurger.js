@@ -57,7 +57,7 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
   slides.forEach((s, i) => gsap.set(s, { opacity: i === 0 ? 1 : 0 }));
 
   dotsEl.innerHTML = data
-    .map((b, i) => `<button class="hb-dot" type="button" role="tab" aria-label="${b.name}" aria-selected="${i === 0}"><i></i></button>`)
+    .map((b, i) => `<button class="hb-dot" type="button" aria-label="Ver ${b.name}" aria-current="${i === 0}"><i></i></button>`)
     .join('');
   const dots = [...dotsEl.children];
 
@@ -66,11 +66,14 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
   let timer = null;
   let progress = null;
   let visible = true;
+  let paused = false; // pausado pelo botão
+  let held = false; // pausado temporariamente (mouse/foco sobre o burger)
+  const pauseBtn = document.querySelector('[data-hb-pause]');
 
   function setCaption(i, animate) {
     const b = data[i];
     idxEl.textContent = String(i + 1).padStart(2, '0');
-    dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
+    dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
     if (!animate || reduced) {
       nameEl.textContent = b.name;
       priceEl.textContent = b.price;
@@ -82,20 +85,35 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
       .fromTo([nameEl, priceEl], { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05 });
   }
 
+  const running = () => visible && !paused && !held;
+  function sync() {
+    [timer, progress].forEach((t) => t && (running() ? t.resume() : t.pause()));
+  }
+
   function runProgress() {
     progress?.kill();
     dots.forEach((d) => gsap.set(d.querySelector('i'), { scaleX: 0 }));
-    if (reduced) return;
+    if (reduced || paused) return;
     progress = gsap.to(dots[current].querySelector('i'), { scaleX: 1, duration: INTERVAL, ease: 'none' });
-    if (!visible) progress.pause();
+    sync();
   }
 
   function schedule() {
     timer?.kill();
-    if (reduced) return;
+    if (reduced || paused) return;
     timer = gsap.delayedCall(INTERVAL, () => go(current + 1));
-    if (!visible) timer.pause();
+    sync();
   }
+
+  // WCAG 2.2.2: a troca automática pode ser pausada
+  if (reduced) pauseBtn?.remove();
+  pauseBtn?.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    pauseBtn.setAttribute('aria-label', paused ? 'Continuar troca automática de burgers' : 'Pausar troca automática de burgers');
+    if (paused) { timer?.kill(); progress?.kill(); dots.forEach((d) => gsap.set(d.querySelector('i'), { scaleX: 0 })); }
+    else { runProgress(); schedule(); }
+  });
 
   // Transição "giro e transformação": o burger gira no próprio eixo como uma moeda.
   // No instante em que fica de perfil (90°) a foto vira o próximo burger, com faíscas e
@@ -180,10 +198,15 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
   }
 
   // Pausa quando o hero sai da tela ou a aba fica oculta
-  const setVisible = (v) => {
-    visible = v;
-    [timer, progress].forEach((t) => t && (v ? t.resume() : t.pause()));
-  };
+  const setVisible = (v) => { visible = v; sync(); };
+  // pausa enquanto o usuário interage com o burger ou com a legenda
+  const hold = (v) => { held = v; sync(); };
+  [lift, document.querySelector('.hb-caption')].forEach((el) => {
+    el?.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && hold(true));
+    el?.addEventListener('pointerleave', () => hold(false));
+    el?.addEventListener('focusin', () => hold(true));
+    el?.addEventListener('focusout', () => hold(false));
+  });
   new IntersectionObserver(([e]) => setVisible(e.isIntersecting && !document.hidden)).observe(root.closest('.hero'));
   document.addEventListener('visibilitychange', () => setVisible(!document.hidden));
 

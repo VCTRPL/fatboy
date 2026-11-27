@@ -11,7 +11,7 @@ const registry = []; // { id, cat, item }
 let uid = 0;
 
 /* ======================= Templates ======================= */
-function dishCard(item, cat) {
+function dishCard(item, cat, level = 3) {
   const id = 'd' + uid++;
   registry.push({ id, cat, item });
   const long = item.price && item.price.length > 12;
@@ -26,7 +26,7 @@ function dishCard(item, cat) {
     <div class="dish__img">${media}<div class="dish__badges">${badges}</div></div>
     <div class="dish__body">
       <div class="dish__top">
-        <h3 class="dish__name"><button class="dish__btn" type="button" aria-haspopup="dialog">${esc(item.name)}</button>${item.note ? `<span class="dish__note">${esc(item.note)}</span>` : ''}</h3>
+        <div class="dish__title"><h${level} class="dish__name"><button class="dish__btn" type="button" aria-haspopup="dialog">${esc(item.name)}</button></h${level}>${item.note ? `<span class="dish__note">${esc(item.note)}</span>` : ''}</div>
         ${item.price ? `<span class="dish__price${long ? ' long' : ''}">${esc(item.price)}</span>` : ''}
       </div>
       ${item.desc ? `<p class="dish__desc">${esc(item.desc)}</p>` : ''}
@@ -38,7 +38,7 @@ function dishCard(item, cat) {
 function priceList(list, cat) {
   const cols = list.rows.length > 5 ? ' cols' : '';
   return `<div class="price-list" data-list data-cattitle="${esc(norm(cat.title + ' ' + list.title))}" data-search="${esc(norm(list.title + ' ' + list.rows.map((r) => r[0]).join(' ') + ' ' + cat.title))}">
-    <h4>${esc(list.title)}</h4>
+    <h3 class="price-list__title">${esc(list.title)}</h3>
     ${list.intro ? `<p>${esc(list.intro)}</p>` : ''}
     <ul class="${cols}">${list.rows
       .map((r) => `<li data-row="${esc(norm(r[0]))}"><span>${esc(r[0])}</span><span class="dots"></span><b>${esc(r[1])}</b></li>`)
@@ -51,7 +51,7 @@ function section(cat, i) {
   let body = '';
   if (cat.groups) {
     body = cat.groups
-      .map((g) => `<h3 class="group-title">${esc(g.title)}</h3><div class="dish-grid">${g.items.map((it) => dishCard(it, cat)).join('')}</div>`)
+      .map((g) => `<h3 class="group-title">${esc(g.title)}</h3><div class="dish-grid">${g.items.map((it) => dishCard(it, cat, 4)).join('')}</div>`)
       .join('');
   } else if (cat.items) {
     body = `<div class="dish-grid">${cat.items.map((it) => dishCard(it, cat)).join('')}</div>`;

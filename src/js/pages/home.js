@@ -81,10 +81,10 @@ function renderEvents() {
           <div class="event-card__date"><b>${dd}</b><span>${months[+mm - 1]} ${yy}</span></div>
         </div>
         <div class="event-card__body">
-          <div class="chips">${past ? '<span class="chip chip--past">Encerrado</span>' : '<span class="chip chip--live">Inscrições abertas</span>'}${ev.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+          <div class="chips">${past ? '<span class="chip chip--past">Encerrado</span>' : '<span class="chip chip--live">Inscrições abertas</span>'}${((past && ev.tagsPast) || ev.tags).map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
           <span class="eyebrow">${esc(ev.kicker)}</span>
           <h3 class="display h3">${esc(ev.title)}</h3>
-          <p>${esc(ev.description)}</p>
+          <p>${esc(past && ev.descriptionPast ? ev.descriptionPast : ev.description)}</p>
           <div class="event-meta">
             <div>${icon('calendar')} ${esc(ev.weekday)}, ${dd}/${mm}/${yy} · ${esc(ev.time)}</div>
             <div>${icon('pin')} ${esc(ev.location)}</div>

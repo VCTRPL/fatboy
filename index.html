@@ -75,19 +75,25 @@
                 <p>Uma experiência BBQ de verdade: carnes defumadas lentamente em lenha frutífera, burgers suculentos e a cultura texana servida com o carinho da nossa família para a sua.</p>
               </div>
               <div class="hero__ctas">
-                <a class="btn" href="/cardapio.html" data-magnetic>Explorar cardápio <i data-icon="arrow" class="ico-arrow"></i></a>
-                <a class="btn btn--ghost" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Fazer reserva</a>
+                <a class="btn" href="/cardapio.html" data-magnetic>Ver cardápio <i data-icon="arrow" class="ico-arrow"></i></a>
+                <a class="btn btn--ghost" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Reservar mesa</a>
               </div>
               <div class="hero__side">
               <div class="hb-caption" aria-live="polite">
                 <span class="hb-count"><b data-hb-index>01</b> / <span data-hb-total>05</span></span>
                 <a class="hb-name" href="/cardapio.html#burgers" data-hb-link><span data-hb-name>Fat Bacon</span></a>
                 <span class="hb-price" data-hb-price>R$ 40</span>
-                <div class="hb-dots" role="tablist" aria-label="Escolher burger" data-hb-dots></div>
+                <div class="hb-controls">
+                  <div class="hb-dots" role="group" aria-label="Escolher burger" data-hb-dots></div>
+                  <button class="hb-pause" type="button" aria-pressed="false" aria-label="Pausar troca automática de burgers" data-hb-pause>
+                    <svg class="ico ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                    <svg class="ico ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 7 5.5Z"/></svg>
+                  </button>
+                </div>
               </div>
               <div class="hero__scroll" aria-hidden="true">
                 <span class="hero__badge"><span class="status-dot" data-open-dot></span><span data-open-label>Qui a Dom</span></span>
-                <span class="line-anim"></span> Role
+                <span class="line-anim"></span> Rolar
               </div>
               </div>
             </div>
@@ -198,12 +204,12 @@
             <span class="eyebrow" data-reveal>Burgers e Lanches</span>
             <h2 class="display h2" id="burgers-title" data-split>Feitos pra <span class="red">escorrer.</span></h2>
           </div>
-          <div style="display:grid;gap:22px;justify-items:start">
+          <div class="stack stack--start">
             <p class="lead" data-reveal>Blend angus 180g defumado em lenha frutífera e finalizado na parrilla. Brioche, queijo derretendo e molho Fat Boy.</p>
             <div class="rail-ctrl" data-reveal>
               <button class="rail-btn prev" type="button" aria-label="Burgers anteriores"><i data-icon="arrow"></i></button>
               <button class="rail-btn next" type="button" aria-label="Próximos burgers"><i data-icon="arrow"></i></button>
-              <a class="link-u" href="/cardapio.html#burgers" style="margin-left:14px;align-self:center">Todos os burgers <i data-icon="arrow"></i></a>
+              <a class="link-u" href="/cardapio.html#burgers">Todos os burgers <i data-icon="arrow"></i></a>
             </div>
           </div>
         </div>
@@ -211,7 +217,7 @@
       </section>
 
       <!-- ============================== ÍNDICE DO CARDÁPIO ============================== -->
-      <section class="section menu-index" id="cardapio" aria-labelledby="menu-title" style="padding-top:clamp(40px,6vw,90px)">
+      <section class="section menu-index" id="cardapio" aria-labelledby="menu-title">
         <div class="wrap">
           <div class="section-head split">
             <div>
@@ -221,8 +227,8 @@
             <p class="lead" data-reveal>Treze capítulos de fumaça, brasa e boa companhia. Escolha por onde começar — fotos, descrições e preços de cada prato estão no cardápio completo.</p>
           </div>
           <ul class="menu-index__list" data-menu-index></ul>
-          <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:12px" data-reveal>
-            <a class="btn" href="/cardapio.html" data-magnetic>Abrir cardápio completo <i data-icon="arrow" class="ico-arrow"></i></a>
+          <div class="cta-row" data-reveal>
+            <a class="btn" href="/cardapio.html" data-magnetic>Ver cardápio completo <i data-icon="arrow" class="ico-arrow"></i></a>
           </div>
         </div>
         <div class="menu-index__preview" aria-hidden="true"></div>
@@ -247,7 +253,7 @@
       <!-- ============================== PROGRAMAÇÃO ============================== -->
       <section class="section events" id="programacao" aria-labelledby="prog-title">
         <canvas class="ember-canvas" data-embers="26" aria-hidden="true"></canvas>
-        <div class="wrap" style="position:relative;z-index:4">
+        <div class="layer wrap">
           <div class="section-head split">
             <div>
               <span class="eyebrow" data-reveal>Programação</span>
@@ -256,12 +262,12 @@
             <p class="lead" data-reveal>Fique por dentro do que vai acontecer: workshops de American Barbecue, novidades da casa e os nossos horários da semana.</p>
           </div>
           <div class="events__grid">
-            <div class="events__list" data-events style="display:grid;gap:22px"></div>
+            <div class="events__list" data-events></div>
             <aside class="schedule" data-reveal aria-labelledby="sched-title">
-              <span class="eyebrow" style="color:#fff">Funcionamento</span>
+              <span class="eyebrow">Funcionamento</span>
               <h3 class="display h3" id="sched-title">Quinta a domingo</h3>
               <ul data-schedule></ul>
-              <p style="margin:0;display:flex;align-items:center;gap:10px;font-size:.95rem"><span class="status-dot" data-open-dot></span><span data-open-label></span></p>
+              <p class="status-line"><span class="status-dot" data-open-dot></span><span data-open-label></span></p>
               <a class="btn btn--dark" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Reservar mesa</a>
             </aside>
           </div>
@@ -276,17 +282,17 @@
               <span class="eyebrow" data-reveal>Lojinha FatBoy</span>
               <h2 class="display h2" id="shop-title" data-split>Leve a FatBoy <span class="outline">pra casa.</span></h2>
             </div>
-            <div style="display:grid;gap:22px;justify-items:start">
+            <div class="stack stack--start">
               <p class="lead" data-reveal>Camisetas 100% algodão com estampa em silkscreen, bonés, temperos especiais FatBoy e itens decorativos na temática texana.</p>
               <a class="link-u" href="/cardapio.html#lojinha" data-reveal>Conhecer a lojinha <i data-icon="arrow"></i></a>
             </div>
           </div>
           <div class="shop-teaser__grid">
-            <figure class="shop-tile" style="margin:0"><img src="/img/lojinha-ambiente.webp" alt="Lojinha FatBoy com camisetas e decoração texana" loading="lazy" /><figcaption>A lojinha</figcaption></figure>
-            <figure class="shop-tile" style="margin:0"><img src="/img/camiseta-pork-1-sm.webp" alt="Camiseta FatBoy Pork" loading="lazy" /><img src="/img/camiseta-pork-2-sm.webp" alt="" loading="lazy" /><figcaption>Camisetas</figcaption></figure>
-            <figure class="shop-tile" style="margin:0"><img src="/img/bones-1-sm.webp" alt="Bonés FatBoy" loading="lazy" /><img src="/img/bones-2-sm.webp" alt="" loading="lazy" /><figcaption>Bonés</figcaption></figure>
-            <figure class="shop-tile" style="margin:0"><img src="/img/camiseta-rider-1-sm.webp" alt="Camiseta FatBoy Rider" loading="lazy" /><img src="/img/camiseta-rider-2-sm.webp" alt="" loading="lazy" /><figcaption>Rider</figcaption></figure>
-            <figure class="shop-tile" style="margin:0"><img src="/img/temperos-1-sm.webp" alt="Temperos FatBoy e decoração texana" loading="lazy" /><img src="/img/temperos-2-sm.webp" alt="" loading="lazy" /><figcaption>Temperos</figcaption></figure>
+            <figure class="shop-tile"><img src="/img/lojinha-ambiente.webp" alt="Lojinha FatBoy com camisetas e decoração texana" loading="lazy" /><figcaption>A lojinha</figcaption></figure>
+            <figure class="shop-tile"><img src="/img/camiseta-pork-1-sm.webp" alt="Camiseta FatBoy Pork" loading="lazy" /><img src="/img/camiseta-pork-2-sm.webp" alt="" loading="lazy" /><figcaption>Camisetas</figcaption></figure>
+            <figure class="shop-tile"><img src="/img/bones-1-sm.webp" alt="Bonés FatBoy" loading="lazy" /><img src="/img/bones-2-sm.webp" alt="" loading="lazy" /><figcaption>Bonés</figcaption></figure>
+            <figure class="shop-tile"><img src="/img/camiseta-rider-1-sm.webp" alt="Camiseta FatBoy Rider" loading="lazy" /><img src="/img/camiseta-rider-2-sm.webp" alt="" loading="lazy" /><figcaption>Rider</figcaption></figure>
+            <figure class="shop-tile"><img src="/img/temperos-1-sm.webp" alt="Temperos FatBoy e decoração texana" loading="lazy" /><img src="/img/temperos-2-sm.webp" alt="" loading="lazy" /><figcaption>Temperos</figcaption></figure>
           </div>
         </div>
       </section>
@@ -296,10 +302,10 @@
         <div class="reserve__bg" data-parallax-bg><img src="/img/hero-mesa-bbq.webp" alt="" loading="lazy" /></div>
         <canvas class="smoke-canvas" data-smoke="10" aria-hidden="true"></canvas>
         <canvas class="ember-canvas" data-embers="40" aria-hidden="true"></canvas>
-        <div class="wrap" style="position:relative;z-index:4">
+        <div class="layer wrap">
           <span class="eyebrow center" data-reveal>Reservas</span>
           <h2 class="display h1" id="reserve-title" data-split>Sua mesa <br /><span class="red">tá na brasa.</span></h2>
-          <p class="lead" style="margin-inline:auto" data-reveal>Reserve pelo WhatsApp e garanta seu lugar no rancho. Quinta e sexta a partir das 17h, sábado e domingo a partir das 11h30.</p>
+          <p class="lead" data-reveal>Reserve pelo WhatsApp e garanta seu lugar no rancho. Quinta e sexta a partir das 17h, sábado e domingo a partir das 11h30.</p>
           <div class="reserve__ctas" data-reveal>
             <a class="btn" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Reservar pelo WhatsApp</a>
             <a class="btn btn--ghost" href="{{phoneHref}}" data-magnetic><i data-icon="phone"></i> {{phone}}</a>
@@ -321,26 +327,26 @@
             <div class="contact__cards" data-reveal>
               <div class="c-card">
                 <span class="c-card__ico"><i data-icon="whatsapp"></i></span>
-                <h4>Reservas</h4>
+                <h3 class="c-card__h">Reservas</h3>
                 <a class="big" href="{{reservaUrl}}" target="_blank" rel="noopener">{{phone}}</a>
-                <p class="muted" style="font-size:.9rem">WhatsApp e telefone · <a class="link-u" href="{{phoneHref}}" style="font-size:.8rem">Ligar</a></p>
+                <p class="note muted">WhatsApp e telefone · <a class="link-u" href="{{phoneHref}}">Ligar</a></p>
               </div>
               <div class="c-card">
                 <span class="c-card__ico"><i data-icon="clock"></i></span>
-                <h4>Horários</h4>
+                <h3 class="c-card__h">Horários</h3>
                 <div class="hours">{{hoursRows}}</div>
-                <p style="display:flex;align-items:center;gap:8px;font-size:.88rem;margin-top:6px"><span class="status-dot" data-open-dot></span><span data-open-label></span></p>
+                <p class="status-line"><span class="status-dot" data-open-dot></span><span data-open-label></span></p>
               </div>
               <div class="c-card">
                 <span class="c-card__ico"><i data-icon="pin"></i></span>
-                <h4>Endereço</h4>
+                <h3 class="c-card__h">Endereço</h3>
                 <p>{{street}}<br />{{district}}, {{city}} – {{state}}</p>
                 <a class="link-u" href="{{directionsUrl}}" target="_blank" rel="noopener">Traçar rota <i data-icon="arrow"></i></a>
               </div>
               <div class="c-card">
                 <span class="c-card__ico"><i data-icon="mail"></i></span>
-                <h4>E-mail · Trabalhe conosco</h4>
-                <a href="mailto:{{email}}" style="word-break:break-all">{{email}}</a>
+                <h3 class="c-card__h">E-mail · Trabalhe conosco</h3>
+                <a class="break" href="mailto:{{email}}">{{email}}</a>
                 <a class="link-u" href="{{instagram}}" target="_blank" rel="noopener"><i data-icon="instagram"></i> {{instagramHandle}}</a>
               </div>
             </div>
@@ -349,7 +355,7 @@
               <iframe data-src="{{mapsEmbedUrl}}" title="Mapa: FatBoy Smoke House em Quiririm, Taubaté" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
               <div class="map__overlay">
                 <p><b>FatBoy Smoke House</b>{{district}}, {{city}} – {{state}}</p>
-                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <div class="btn-row">
                   <a class="btn btn--sm btn--ghost" href="{{mapsPlaceUrl}}" target="_blank" rel="noopener">Abrir no Maps</a>
                   <a class="btn btn--sm" href="{{directionsUrl}}" target="_blank" rel="noopener"><i data-icon="route"></i> Como chegar</a>
                 </div>
