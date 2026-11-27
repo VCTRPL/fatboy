@@ -172,6 +172,7 @@ class Smoke extends Layer {
 class Embers extends Layer {
   constructor(canvas, count) {
     super(canvas, EMBER_SCALE);
+    this.extra = [];
     emberSprite ||= makeEmber();
     this.count = Math.round(count * (isMobile ? 0.45 : 1));
     this.parts = Array.from({ length: this.count }, () => this.spawn(true));
@@ -193,8 +194,30 @@ class Embers extends Layer {
       flick: Math.random() * 10,
     };
   }
+  /** Explosão de faíscas a partir de um ponto (usada na troca de burger do hero). */
+  burst(x, y, spread, n = 30) {
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+      const sp = 140 + Math.random() * 320;
+      this.extra.push({
+        x: x + (Math.random() - 0.5) * spread * 0.5, y: y + (Math.random() - 0.5) * spread * 0.2,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, amp: 4, freq: 2, ph: Math.random() * 10,
+        size: 3 + Math.random() * 7, life: 0, speed: 0.9 + Math.random() * 0.9, flick: Math.random() * 10, burst: true,
+      });
+    }
+    if (this.visible) this.start();
+  }
   update(dt, t) {
     this.t = t;
+    for (let i = this.extra.length - 1; i >= 0; i--) {
+      const p = this.extra[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 1 - dt * 2.2;
+      p.vy = p.vy * (1 - dt * 2.2) - 30 * dt;
+      p.life += dt * p.speed;
+      if (p.life >= 1) this.extra.splice(i, 1);
+    }
     for (let i = 0; i < this.parts.length; i++) {
       const p = this.parts[i];
       p.y += p.vy * dt;
@@ -207,8 +230,8 @@ class Embers extends Layer {
     const t = this.t || 0;
     ctx.clearRect(0, 0, this.w, this.h);
     ctx.globalCompositeOperation = 'lighter';
-    for (const p of this.parts) {
-      const fade = Math.sin(Math.min(1, p.life) * Math.PI);
+    for (const p of this.parts.concat(this.extra)) {
+      const fade = p.burst ? 1 - p.life : Math.sin(Math.min(1, p.life) * Math.PI);
       const flick = 0.65 + 0.35 * Math.sin(t * 12 + p.flick);
       const a = fade * flick;
       if (a <= 0.02) continue;

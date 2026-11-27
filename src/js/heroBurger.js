@@ -45,7 +45,15 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
     im.height = 837;
     box.append(im);
   });
-  const slides = [...box.querySelectorAll('.hb-slide')];
+  const lift = document.createElement('div');
+  lift.className = 'hb-lift';
+  const spin = document.createElement('div');
+  spin.className = 'hb-spin';
+  box.querySelectorAll('.hb-slide').forEach((sl) => spin.append(sl));
+  lift.append(spin);
+  box.append(lift);
+  gsap.set(spin, { transformPerspective: mobile ? 900 : 1300 });
+  const slides = [...spin.querySelectorAll('.hb-slide')];
   slides.forEach((s, i) => gsap.set(s, { opacity: i === 0 ? 1 : 0 }));
 
   dotsEl.innerHTML = data
@@ -89,39 +97,61 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
     if (!visible) timer.pause();
   }
 
-  // Transição: o burger atual gira e afunda na fumaça; o próximo cai girando e assenta.
+  // Transição "giro e transformação": o burger gira no próprio eixo como uma moeda.
+  // No instante em que fica de perfil (90°) a foto vira o próximo burger, com faíscas e
+  // pulso de brasa; o giro continua até 360° e ele assenta de frente.
+  // A velocidade é contínua na troca: 1º trecho power2.in (0→90°), 2º power3.out (90→360°),
+  // com d2 = 4,5 × d1 para a velocidade angular coincidir em 90°.
+  const T1 = mobile ? 0.26 : 0.3;
+  const T2 = T1 * 4.5;
+
+  function swapTo(inn) {
+    slides.forEach((s) => gsap.set(s, { opacity: s === inn ? 1 : 0 }));
+  }
+
+  function sparks() {
+    const fx = document.querySelector('.hero .ember-canvas')?._fx;
+    if (!fx?.burst) return;
+    const c = fx.canvas.getBoundingClientRect();
+    const r = spin.getBoundingClientRect();
+    fx.burst(r.left - c.left + r.width / 2, r.top - c.top + r.height * 0.55, r.width, mobile ? 18 : 34);
+  }
+
   function go(next) {
     next = (next + slides.length) % slides.length;
     if (next === current || busy) return;
-    const out = slides[current];
     const inn = slides[next];
     const dir = next > current || (current === slides.length - 1 && next === 0) ? 1 : -1;
     current = next;
     setCaption(next, true);
-    if (reduced) {
-      slides.forEach((s) => gsap.set(s, { opacity: s === inn ? 1 : 0 }));
-      return;
-    }
+    if (reduced) { swapTo(inn); return; }
     busy = true;
-    gsap.timeline({ onComplete: () => { busy = false; } })
-      .to(out, {
-        xPercent: -38 * dir, yPercent: 10, rotation: -16 * dir, scale: 0.62, opacity: 0,
-        duration: 0.7, ease: 'power3.in',
-      }, 0)
-      .to(glow, { scale: 1.35, opacity: 1, duration: 0.45, ease: 'power2.out', yoyo: true, repeat: 1 }, 0.1)
-      .to(shadow, { scaleX: 0.5, opacity: 0.3, duration: 0.5, ease: 'power2.in', yoyo: true, repeat: 1 }, 0.1)
-      .fromTo(inn, {
-        xPercent: 42 * dir, yPercent: -24, rotation: 20 * dir, scale: 1.28, opacity: 0,
-      }, {
-        xPercent: 0, yPercent: 0, rotation: 0, scale: 1, opacity: 1,
-        duration: 1.15, ease: 'expo.out',
-      }, 0.42)
-      .set(out, { xPercent: 0, yPercent: 0, rotation: 0, scale: 1 });
+    gsap.set(spin, { rotationY: 0 });
+    gsap.timeline({ onComplete: () => { busy = false; gsap.set(spin, { rotationY: 0 }); } })
+      // giro: acelera até ficar de perfil...
+      .to(spin, { rotationY: 90 * dir, duration: T1, ease: 'power2.in' }, 0)
+      // ...troca no perfil...
+      .add(() => { swapTo(inn); sparks(); }, T1)
+      // ...e desacelera até completar a volta
+      .to(spin, { rotationY: 360 * dir, duration: T2, ease: 'power3.out' }, T1)
+      // sobe um pouco enquanto gira e assenta com peso
+      .to(lift, { yPercent: -7, scale: 1.06, duration: T1 + 0.15, ease: 'power2.out' }, 0)
+      .to(lift, { yPercent: 0, scale: 1, duration: T2 - 0.1, ease: 'back.out(2.2)' }, T1 + 0.15)
+      .to(shadow, { scaleX: 0.55, opacity: 0.35, duration: T1 + 0.15, ease: 'power2.out' }, 0)
+      .to(shadow, { scaleX: 1, opacity: 0.75, duration: T2 - 0.1, ease: 'back.out(2.2)' }, T1 + 0.15)
+      // brasa pulsa no momento da transformação
+      .to(glow, { scale: 1.4, opacity: 1, duration: 0.22, ease: 'power2.out' }, T1 - 0.12)
+      .to(glow, { scale: 1, opacity: 0.9, duration: 0.9, ease: 'power2.inOut' }, T1 + 0.1);
     runProgress();
     schedule();
   }
 
   dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  lift.setAttribute('role', 'button');
+  lift.setAttribute('tabindex', '0');
+  lift.setAttribute('aria-label', 'Girar para o próximo burger');
+  lift.addEventListener('click', () => go(current + 1));
+  lift.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(current + 1); } });
 
   // Flutuação contínua
   if (!reduced) {
