@@ -13,6 +13,15 @@ npm run build     # gera /dist (pronto para publicar)
 npm run preview   # serve /dist localmente
 ```
 
+Requisitos: **Node.js 18 ou superior** (`node -v`). Abra o endereço mostrado no terminal
+(normalmente http://localhost:5173). Não abra o `index.html` com duplo clique — o site precisa do servidor do Vite.
+
+Se algo der errado:
+- `vite: command not found` / `não é reconhecido` → rode `npm install` antes do `npm run dev`.
+- Erro de versão do Node → atualize em https://nodejs.org (versão LTS).
+- Porta ocupada → `npm run dev -- --port 3000` e abra http://localhost:3000.
+- Página em branco → tecle Ctrl+F5 e veja o console do navegador (F12).
+
 ## Páginas
 
 | Página | Arquivo | Conteúdo |
