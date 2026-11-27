@@ -1,0 +1,86 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/cardapio",
+      "destination": "/cardapio.html",
+      "permanent": true
+    },
+    {
+      "source": "/entradaseporcoes",
+      "destination": "/cardapio.html#entradas",
+      "permanent": true
+    },
+    {
+      "source": "/americanbbq",
+      "destination": "/cardapio.html#american-bbq",
+      "permanent": true
+    },
+    {
+      "source": "/brazilianbbq",
+      "destination": "/cardapio.html#brazilian-bbq",
+      "permanent": true
+    },
+    {
+      "source": "/saladas",
+      "destination": "/cardapio.html#saladas",
+      "permanent": true
+    },
+    {
+      "source": "/pratokids",
+      "destination": "/cardapio.html#kids",
+      "permanent": true
+    },
+    {
+      "source": "/burguers",
+      "destination": "/cardapio.html#burgers",
+      "permanent": true
+    },
+    {
+      "source": "/sobremesas",
+      "destination": "/cardapio.html#sobremesas",
+      "permanent": true
+    },
+    {
+      "source": "/bebidas",
+      "destination": "/cardapio.html#bebidas",
+      "permanent": true
+    },
+    {
+      "source": "/cervejas",
+      "destination": "/cardapio.html#cervejas",
+      "permanent": true
+    },
+    {
+      "source": "/chopps",
+      "destination": "/cardapio.html#chopps",
+      "permanent": true
+    },
+    {
+      "source": "/drinks",
+      "destination": "/cardapio.html#drinks",
+      "permanent": true
+    },
+    {
+      "source": "/adicionais",
+      "destination": "/cardapio.html#adicionais",
+      "permanent": true
+    },
+    {
+      "source": "/lojinha",
+      "destination": "/cardapio.html#lojinha",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(img|models|assets)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

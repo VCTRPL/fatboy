@@ -1,0 +1,15 @@
+# URLs antigas do site (Wix) -> novo cardápio
+/cardapio           /cardapio.html               301
+/entradaseporcoes   /cardapio.html#entradas      301
+/americanbbq        /cardapio.html#american-bbq  301
+/brazilianbbq       /cardapio.html#brazilian-bbq 301
+/saladas            /cardapio.html#saladas       301
+/pratokids          /cardapio.html#kids          301
+/burguers           /cardapio.html#burgers       301
+/sobremesas         /cardapio.html#sobremesas    301
+/bebidas            /cardapio.html#bebidas       301
+/cervejas           /cardapio.html#cervejas      301
+/chopps             /cardapio.html#chopps        301
+/drinks             /cardapio.html#drinks        301
+/adicionais         /cardapio.html#adicionais    301
+/lojinha            /cardapio.html#lojinha       301

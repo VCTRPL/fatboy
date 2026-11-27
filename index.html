@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+  <head>
+    <!--include:head-->
+    <title>FatBoy Smoke House — American BBQ em Quiririm, Taubaté</title>
+    <meta name="description" content="FatBoy Smoke House: American BBQ de verdade em Quiririm, Taubaté – SP. Brisket, pork ribs e beef ribs defumados em lenha frutífera, burgers artesanais, drinks e chopp. Reservas pelo WhatsApp." />
+    <meta property="og:title" content="FatBoy Smoke House — Real Smoke. Real Flavor." />
+    <meta property="og:description" content="Carnes defumadas lentamente em lenha frutífera, burgers suculentos e a cultura texana em Quiririm, Taubaté." />
+    <meta property="og:image" content="/img/hero-mesa-bbq.webp" />
+    <link rel="preload" href="/models/burger.glb" as="fetch" type="model/gltf-binary" crossorigin media="(min-width: 768px)" />
+    <link rel="preload" href="/models/burger-mobile.glb" as="fetch" type="model/gltf-binary" crossorigin media="(max-width: 767px)" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "FatBoy Smoke House",
+        "servesCuisine": ["American BBQ", "Hambúrguer", "Churrasco"],
+        "telephone": "+55 12 98851-8700",
+        "email": "{{email}}",
+        "url": "https://www.fatboysmokehouse.com.br/",
+        "menu": "https://www.fatboysmokehouse.com.br/cardapio.html",
+        "acceptsReservations": "True",
+        "address": { "@type": "PostalAddress", "streetAddress": "{{street}}", "addressLocality": "{{city}}", "addressRegion": "SP", "addressCountry": "BR" },
+        "geo": { "@type": "GeoCoordinates", "latitude": -23.0214615, "longitude": -45.636131 },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday"], "opens": "17:00", "closes": "23:59" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:30", "closes": "23:59" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:30", "closes": "18:00" }
+        ],
+        "sameAs": ["{{instagram}}"]
+      }
+    </script>
+  </head>
+  <body data-page="home">
+    <div class="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <img class="loader__logo" src="/img/logo-fatboy.webp" alt="" width="150" height="150" />
+        <div class="loader__bar"><span></span></div>
+        <div class="loader__txt">Acendendo a lenha</div>
+      </div>
+    </div>
+
+    <!--include:chrome-top-->
+
+    <main id="conteudo">
+      <!-- ============================== HERO ============================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__stage">
+          <div class="hero__bg-word" aria-hidden="true">BBQ</div>
+          <canvas class="smoke-canvas" data-smoke="16" aria-hidden="true"></canvas>
+          <canvas class="ember-canvas" data-embers="70" aria-hidden="true"></canvas>
+          <div class="hero__vignette"></div>
+
+          <div class="hero__titlewrap">
+            <h1 class="hero__title" id="hero-title">
+              <span class="line l1"><span>Real Smoke<span class="dot">.</span></span></span>
+              <span class="line l2"><span>Real Flavor<span class="dot">.</span></span></span>
+            </h1>
+          </div>
+          <div class="hero__fallback"><img src="/img/hero-mesa-bbq.webp" alt="" /></div>
+          <div class="hero__canvas" aria-hidden="true"></div>
+          <div class="hero__content">
+            <div class="hero__meta">
+              <div class="hero__intro">
+                <span class="eyebrow">American BBQ · Quiririm</span>
+                <p>Uma experiência BBQ de verdade: carnes defumadas lentamente em lenha frutífera, burgers suculentos e a cultura texana servida com o carinho da nossa família para a sua.</p>
+              </div>
+              <div class="hero__ctas">
+                <a class="btn" href="/cardapio.html" data-magnetic>Explorar cardápio <i data-icon="arrow" class="ico-arrow"></i></a>
+                <a class="btn btn--ghost" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Fazer reserva</a>
+              </div>
+              <div class="hero__scroll" aria-hidden="true">
+                <span class="hero__badge"><span class="status-dot" data-open-dot></span><span data-open-label>Qui a Dom</span></span>
+                <span class="line-anim"></span> Role
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__statement" aria-hidden="true">
+            <p><span class="west">Low &amp; slow, do jeito texano</span>Até 12 horas na fumaça.<br /><span class="red">Lenha frutífera.</span> Sem atalhos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== MARQUEE ============================== -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__item">
+            Brisket <i data-icon="fire"></i> <span class="o">Pork Ribs</span> <i data-icon="fire"></i> Beef Ribs <i data-icon="fire"></i>
+            <span class="o">Stinko</span> <i data-icon="fire"></i> Fat Burger <i data-icon="fire"></i> <span class="o">Cupim</span> <i data-icon="fire"></i>
+            Pulled Pork <i data-icon="fire"></i> <span class="o">Língua Defumada</span> <i data-icon="fire"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================== SOBRE ============================== -->
+      <section class="section about" id="sobre" aria-labelledby="sobre-title">
+        <div class="wrap about__grid">
+          <div class="about__text">
+            <span class="eyebrow" data-reveal>Um estilo de vida texano</span>
+            <h2 class="display h2" id="sobre-title" data-split>Não é só um restaurante. <span class="red">É cultura BBQ.</span></h2>
+            <p class="reveal-words" data-reveal-words>
+              Nossa <strong>HOUSE</strong> é um santuário para os entusiastas do churrasco, um lugar onde a carne é <strong>defumada lentamente até a perfeição.</strong> Influenciados pelas raízes texanas, nosso cardápio oferece carnes defumadas e suculentas preparadas com maestria para transportá-los diretamente para as terras do sul dos Estados Unidos, <strong>com o carinho da nossa família para a sua.</strong>
+            </p>
+            <div class="about__stats" data-reveal>
+              <div class="stat"><b data-count="12">12<em>h</em></b><span>de defumação no brisket, beef ribs e stinko</span></div>
+              <div class="stat"><b data-count="8">8<em>h</em></b><span>para pork ribs e copa lombo na lenha frutífera</span></div>
+              <div class="stat"><b data-count="180">180<em>g</em></b><span>de blend angus defumado e finalizado na parrilla</span></div>
+              <div class="stat"><b data-count="10">10<em>ª</em></b><span>edição do nosso Workshop American Barbecue</span></div>
+            </div>
+          </div>
+          <div class="about__media">
+            <figure class="m1 clip-reveal" data-parallax><img src="/img/mesa-completa.webp" alt="Mesa do FatBoy com bandejas de carnes defumadas, burgers e porções" loading="lazy" width="1080" height="1350" /></figure>
+            <figure class="m2 clip-reveal" data-parallax><img src="/img/fachada-noite.webp" alt="Área externa do FatBoy Smoke House à noite, com mesas e luzes" loading="lazy" width="1080" height="1350" /></figure>
+            <div class="stamp" aria-hidden="true">
+              <svg class="ring" viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" /></defs><text font-family="Big Shoulders Display" font-weight="800" font-size="10.5" letter-spacing="2.6" fill="#fff"><textPath href="#circ">REAL SMOKE · REAL FLAVOR · FATBOY RANCH ·</textPath></text></svg>
+              <img src="/img/logo-fatboy.webp" alt="" width="70" height="70" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== AMERICAN BBQ ============================== -->
+      <section class="bbq" id="experiencia" aria-labelledby="bbq-title">
+        <canvas class="smoke-canvas" data-smoke="14" data-smoke-tint="warm" aria-hidden="true"></canvas>
+        <div class="bbq__heat"></div>
+        <div class="bbq__pin">
+          <div class="bbq__track">
+            <article class="chapter chapter--title">
+              <span class="eyebrow">American BBQ</span>
+              <h2 class="display h2" id="bbq-title" data-split>O ritual <span class="outline">da fumaça.</span></h2>
+              <p class="lead">No Texas, churrasco é paciência. Aqui também: lenha frutífera, fogo baixo e horas de espera até a casca escura e o miolo que desmancha. Role e acompanhe o processo.</p>
+            </article>
+
+            <article class="chapter">
+              <div class="chapter__media"><img src="/img/bandeja.webp" alt="Bandeja de carnes defumadas: brisket, pork ribs, linguiça e acompanhamentos" loading="lazy" /><span class="chapter__tag"><i data-icon="fire"></i> Lenha frutífera</span></div>
+              <div class="chapter__text">
+                <div class="big-num">01</div>
+                <h3 class="display h3">A lenha</h3>
+                <p>Todo defumado da casa passa pela lenha frutífera. É ela que dá o aroma adocicado, a cor profunda e aquele perfume de fumaça que você reconhece antes mesmo de sentar.</p>
+              </div>
+            </article>
+
+            <article class="chapter">
+              <div class="chapter__media"><img src="/img/brisket.webp" alt="Brisket Angus fatiado, defumado por 12 horas" loading="lazy" /><span class="chapter__tag"><i data-icon="clock"></i> 12h de defumação</span></div>
+              <div class="chapter__text">
+                <div class="big-num">02</div>
+                <h3 class="display h3">Low &amp; slow</h3>
+                <p>Peito bovino Angus defumado por 12 horas. O brisket é o rei do BBQ texano: casca escura, suculência e fatias que se desfazem no garfo.</p>
+                <a class="link-u" href="/cardapio.html#american-bbq">Ver American BBQ <i data-icon="arrow"></i></a>
+              </div>
+            </article>
+
+            <article class="chapter">
+              <div class="chapter__media"><img src="/img/beef-ribs.webp" alt="Beef ribs defumada servida com acompanhamentos e chopp" loading="lazy" /><span class="chapter__tag"><i data-icon="clock"></i> 8h a 12h na fumaça</span></div>
+              <div class="chapter__text">
+                <div class="big-num">03</div>
+                <h3 class="display h3">Ribs &amp; cortes</h3>
+                <p>Pork ribs por 8 horas, finalizadas com molho barbecue. Beef ribs e stinko de wagyu por 12 horas, servidos com arroz, farofa da casa e batata.</p>
+              </div>
+            </article>
+
+            <article class="chapter">
+              <div class="chapter__media"><img src="/img/experiencia-fatboy.webp" alt="Experiência Fat Boy: bandeja com cupim, pork ribs, linguiça, brisket e sobrecoxa" loading="lazy" /><span class="chapter__tag"><i data-icon="star"></i> Serve 3 a 4 pessoas</span></div>
+              <div class="chapter__text">
+                <div class="big-num">04</div>
+                <h3 class="display h3">À mesa</h3>
+                <p>A Experiência Fat Boy reúne cupim, pork ribs, linguiça Fat Boy, brisket e sobrecoxa defumados, com mac and cheese, coleslaw e picles. Feita pra dividir.</p>
+                <a class="btn btn--sm" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Reservar mesa</a>
+              </div>
+            </article>
+          </div>
+          <div class="bbq__progress" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+
+      <!-- ============================== BURGERS ============================== -->
+      <section class="section burgers" id="burgers" aria-labelledby="burgers-title">
+        <div class="wrap section-head split">
+          <div>
+            <span class="eyebrow" data-reveal>Burgers e Lanches</span>
+            <h2 class="display h2" id="burgers-title" data-split>Feitos pra <span class="red">escorrer.</span></h2>
+          </div>
+          <div style="display:grid;gap:22px;justify-items:start">
+            <p class="lead" data-reveal>Blend angus 180g defumado em lenha frutífera e finalizado na parrilla. Brioche, queijo derretendo e molho Fat Boy.</p>
+            <div class="rail-ctrl" data-reveal>
+              <button class="rail-btn prev" type="button" aria-label="Burgers anteriores"><i data-icon="arrow"></i></button>
+              <button class="rail-btn next" type="button" aria-label="Próximos burgers"><i data-icon="arrow"></i></button>
+              <a class="link-u" href="/cardapio.html#burgers" style="margin-left:14px;align-self:center">Todos os burgers <i data-icon="arrow"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="burgers__rail" data-burgers-rail tabindex="0" aria-label="Lista de burgers"></div>
+      </section>
+
+      <!-- ============================== ÍNDICE DO CARDÁPIO ============================== -->
+      <section class="section menu-index" id="cardapio" aria-labelledby="menu-title" style="padding-top:clamp(40px,6vw,90px)">
+        <div class="wrap">
+          <div class="section-head split">
+            <div>
+              <span class="eyebrow" data-reveal>Cardápio</span>
+              <h2 class="display h2" id="menu-title" data-split>Do brisket <span class="outline">ao drink.</span></h2>
+            </div>
+            <p class="lead" data-reveal>Treze capítulos de fumaça, brasa e boa companhia. Escolha por onde começar — fotos, descrições e preços de cada prato estão no cardápio completo.</p>
+          </div>
+          <ul class="menu-index__list" data-menu-index></ul>
+          <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:12px" data-reveal>
+            <a class="btn" href="/cardapio.html" data-magnetic>Abrir cardápio completo <i data-icon="arrow" class="ico-arrow"></i></a>
+          </div>
+        </div>
+        <div class="menu-index__preview" aria-hidden="true"></div>
+      </section>
+
+      <!-- ============================== SUGESTÃO DO CHEF ============================== -->
+      <section class="chef" aria-labelledby="chef-title">
+        <div class="chef__bg" data-parallax-bg><img src="/img/lingua-bovina.webp" alt="" loading="lazy" /></div>
+        <div class="wrap">
+          <div class="chef__card">
+            <span class="eyebrow" data-reveal>Sugestão do Chef</span>
+            <h2 class="display h2" id="chef-title" data-split>Língua <span class="red">defumada.</span></h2>
+            <p class="lead" data-reveal>Língua defumada com blend de lenha frutífera por 12 horas. Acompanha purê de batata artesanal e pão da casa.</p>
+            <div class="chef__price" data-reveal>
+              <b>R$ 47</b>
+              <a class="btn btn--ghost" href="/cardapio.html#entradas" data-magnetic>Ver no cardápio <i data-icon="arrow" class="ico-arrow"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== PROGRAMAÇÃO ============================== -->
+      <section class="section events" id="programacao" aria-labelledby="prog-title">
+        <canvas class="ember-canvas" data-embers="26" aria-hidden="true"></canvas>
+        <div class="wrap" style="position:relative;z-index:4">
+          <div class="section-head split">
+            <div>
+              <span class="eyebrow" data-reveal>Programação</span>
+              <h2 class="display h2" id="prog-title" data-split>Tá na <span class="red">FatBoy!</span></h2>
+            </div>
+            <p class="lead" data-reveal>Fique por dentro do que vai acontecer: workshops de American Barbecue, novidades da casa e os nossos horários da semana.</p>
+          </div>
+          <div class="events__grid">
+            <div class="events__list" data-events style="display:grid;gap:22px"></div>
+            <aside class="schedule" data-reveal aria-labelledby="sched-title">
+              <span class="eyebrow" style="color:#fff">Funcionamento</span>
+              <h3 class="display h3" id="sched-title">Quinta a domingo</h3>
+              <ul data-schedule></ul>
+              <p style="margin:0;display:flex;align-items:center;gap:10px;font-size:.95rem"><span class="status-dot" data-open-dot></span><span data-open-label></span></p>
+              <a class="btn btn--dark" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Reservar mesa</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== LOJINHA ============================== -->
+      <section class="section shop-teaser" aria-labelledby="shop-title">
+        <div class="wrap">
+          <div class="section-head split">
+            <div>
+              <span class="eyebrow" data-reveal>Lojinha FatBoy</span>
+              <h2 class="display h2" id="shop-title" data-split>Leve a FatBoy <span class="outline">pra casa.</span></h2>
+            </div>
+            <div style="display:grid;gap:22px;justify-items:start">
+              <p class="lead" data-reveal>Camisetas 100% algodão com estampa em silkscreen, bonés, temperos especiais FatBoy e itens decorativos na temática texana.</p>
+              <a class="link-u" href="/cardapio.html#lojinha" data-reveal>Conhecer a lojinha <i data-icon="arrow"></i></a>
+            </div>
+          </div>
+          <div class="shop-teaser__grid">
+            <figure class="shop-tile clip-reveal" style="margin:0"><img src="/img/lojinha-ambiente.webp" alt="Lojinha FatBoy com camisetas e decoração texana" loading="lazy" /><figcaption>A lojinha</figcaption></figure>
+            <figure class="shop-tile clip-reveal" style="margin:0"><img src="/img/camiseta-pork-1-sm.webp" alt="Camiseta FatBoy Pork" loading="lazy" /><img src="/img/camiseta-pork-2-sm.webp" alt="" loading="lazy" /><figcaption>Camisetas</figcaption></figure>
+            <figure class="shop-tile clip-reveal" style="margin:0"><img src="/img/bones-1-sm.webp" alt="Bonés FatBoy" loading="lazy" /><img src="/img/bones-2-sm.webp" alt="" loading="lazy" /><figcaption>Bonés</figcaption></figure>
+            <figure class="shop-tile clip-reveal" style="margin:0"><img src="/img/camiseta-rider-1-sm.webp" alt="Camiseta FatBoy Rider" loading="lazy" /><img src="/img/camiseta-rider-2-sm.webp" alt="" loading="lazy" /><figcaption>Rider</figcaption></figure>
+            <figure class="shop-tile clip-reveal" style="margin:0"><img src="/img/temperos-1-sm.webp" alt="Temperos FatBoy e decoração texana" loading="lazy" /><img src="/img/temperos-2-sm.webp" alt="" loading="lazy" /><figcaption>Temperos</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== RESERVA (CTA) ============================== -->
+      <section class="reserve" id="reservas" aria-labelledby="reserve-title">
+        <div class="reserve__bg" data-parallax-bg><img src="/img/hero-mesa-bbq.webp" alt="" loading="lazy" /></div>
+        <canvas class="smoke-canvas" data-smoke="10" aria-hidden="true"></canvas>
+        <canvas class="ember-canvas" data-embers="40" aria-hidden="true"></canvas>
+        <div class="wrap" style="position:relative;z-index:4">
+          <span class="eyebrow center" data-reveal>Reservas</span>
+          <h2 class="display h1" id="reserve-title" data-split>Sua mesa <br /><span class="red">tá na brasa.</span></h2>
+          <p class="lead" style="margin-inline:auto" data-reveal>Reserve pelo WhatsApp e garanta seu lugar no rancho. Quinta e sexta a partir das 17h, sábado e domingo a partir das 11h30.</p>
+          <div class="reserve__ctas" data-reveal>
+            <a class="btn" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Reservar pelo WhatsApp</a>
+            <a class="btn btn--ghost" href="{{phoneHref}}" data-magnetic><i data-icon="phone"></i> {{phone}}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== CONTATO ============================== -->
+      <section class="section contact" id="contato" aria-labelledby="contact-title">
+        <div class="wrap">
+          <div class="section-head split">
+            <div>
+              <span class="eyebrow" data-reveal>Contato &amp; localização</span>
+              <h2 class="display h2" id="contact-title" data-split>Vem pro <span class="red">rancho.</span></h2>
+            </div>
+            <p class="lead" data-reveal>{{street}} — {{district}}, {{city}} – {{state}}. A fumaça mostra o caminho; o mapa também.</p>
+          </div>
+          <div class="contact__grid">
+            <div class="contact__cards" data-reveal>
+              <div class="c-card">
+                <span class="c-card__ico"><i data-icon="whatsapp"></i></span>
+                <h4>Reservas</h4>
+                <a class="big" href="{{reservaUrl}}" target="_blank" rel="noopener">{{phone}}</a>
+                <p class="muted" style="font-size:.9rem">WhatsApp e telefone · <a class="link-u" href="{{phoneHref}}" style="font-size:.8rem">Ligar</a></p>
+              </div>
+              <div class="c-card">
+                <span class="c-card__ico"><i data-icon="clock"></i></span>
+                <h4>Horários</h4>
+                <div class="hours">{{hoursRows}}</div>
+                <p style="display:flex;align-items:center;gap:8px;font-size:.88rem;margin-top:6px"><span class="status-dot" data-open-dot></span><span data-open-label></span></p>
+              </div>
+              <div class="c-card">
+                <span class="c-card__ico"><i data-icon="pin"></i></span>
+                <h4>Endereço</h4>
+                <p>{{street}}<br />{{district}}, {{city}} – {{state}}</p>
+                <a class="link-u" href="{{directionsUrl}}" target="_blank" rel="noopener">Traçar rota <i data-icon="arrow"></i></a>
+              </div>
+              <div class="c-card">
+                <span class="c-card__ico"><i data-icon="mail"></i></span>
+                <h4>E-mail · Trabalhe conosco</h4>
+                <a href="mailto:{{email}}" style="word-break:break-all">{{email}}</a>
+                <a class="link-u" href="{{instagram}}" target="_blank" rel="noopener"><i data-icon="instagram"></i> {{instagramHandle}}</a>
+              </div>
+            </div>
+            <div class="map" data-reveal>
+              <div class="map__load"><i data-icon="pin"></i><span>Carregando mapa…</span></div>
+              <iframe data-src="{{mapsEmbedUrl}}" title="Mapa: FatBoy Smoke House em Quiririm, Taubaté" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <div class="map__overlay">
+                <p><b>FatBoy Smoke House</b>{{district}}, {{city}} – {{state}}</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <a class="btn btn--sm btn--ghost" href="{{mapsPlaceUrl}}" target="_blank" rel="noopener">Abrir no Maps</a>
+                  <a class="btn btn--sm" href="{{directionsUrl}}" target="_blank" rel="noopener"><i data-icon="route"></i> Como chegar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--include:footer-->
+
+    <script type="module" src="/src/js/pages/home.js"></script>
+  </body>
+</html>
