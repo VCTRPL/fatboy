@@ -3,10 +3,26 @@
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = matchMedia('(max-width: 767px), (pointer: coarse)').matches;
-const DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+// Resolução reduzida: fumaça é difusa (meia resolução basta) e brasas são pontos de luz.
+const SMOKE_SCALE = isMobile ? 0.35 : 0.5;
+const EMBER_SCALE = isMobile ? 0.75 : 1;
+const FRAME_MS = 1000 / 30; // atmosfera a 30 fps libera o thread principal para a rolagem
 
 let puffSprite = null;
 let emberSprite = null;
+let warmSprite = null;
+
+function tintSprite(src, color) {
+  const c = document.createElement('canvas');
+  c.width = src.width;
+  c.height = src.height;
+  const g = c.getContext('2d');
+  g.drawImage(src, 0, 0);
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = color;
+  g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
 
 function makePuff() {
   // fumaça: ruído fractal (value noise) com queda radial -> fiapos irregulares
@@ -56,7 +72,8 @@ function makeEmber() {
 }
 
 class Layer {
-  constructor(canvas) {
+  constructor(canvas, scale = 1) {
+    this.scale = scale;
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.visible = false;
@@ -76,9 +93,9 @@ class Layer {
     const r = this.canvas.getBoundingClientRect();
     this.w = Math.max(1, r.width);
     this.h = Math.max(1, r.height);
-    this.canvas.width = Math.round(this.w * DPR);
-    this.canvas.height = Math.round(this.h * DPR);
-    this.ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    this.canvas.width = Math.max(1, Math.round(this.w * this.scale));
+    this.canvas.height = Math.max(1, Math.round(this.h * this.scale));
+    this.ctx.setTransform(this.scale, 0, 0, this.scale, 0, 0);
     this.onResize?.();
     if (reduced && this.parts) this.draw(0);
   }
@@ -91,7 +108,8 @@ class Layer {
   stop() { this.running = false; }
   tick(now) {
     if (!this.running) return;
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    if (now - this.last < FRAME_MS - 2) { requestAnimationFrame(this.tick); return; }
+    const dt = Math.min(0.07, (now - this.last) / 1000);
     this.last = now;
     this.update(dt, now / 1000);
     this.draw();
@@ -101,10 +119,10 @@ class Layer {
 
 class Smoke extends Layer {
   constructor(canvas, count, tint) {
-    super(canvas);
-    puffSprite ||= makePuff();
+    super(canvas, SMOKE_SCALE);
+    this.sprite = tint === 'warm' ? (warmSprite ||= tintSprite(puffSprite ||= makePuff(), 'rgb(255,190,150)')) : (puffSprite ||= makePuff());
     this.tint = tint;
-    this.count = Math.round(count * (isMobile ? 0.55 : 1));
+    this.count = Math.round(count * (isMobile ? 0.45 : 0.75));
     this.parts = Array.from({ length: this.count }, () => this.spawn(true));
     if (reduced) this.draw();
   }
@@ -137,7 +155,6 @@ class Smoke extends Layer {
   draw() {
     const { ctx } = this;
     ctx.clearRect(0, 0, this.w, this.h);
-    if (this.tint === 'warm') ctx.filter = 'sepia(0.6) saturate(2) hue-rotate(-20deg)';
     for (const p of this.parts) {
       const a = Math.sin(p.life * Math.PI) * 0.32;
       if (a <= 0.01) continue;
@@ -145,17 +162,16 @@ class Smoke extends Layer {
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.r);
-      ctx.drawImage(puffSprite, -p.s / 2, -p.s / 2, p.s, p.s);
+      ctx.drawImage(this.sprite, -p.s / 2, -p.s / 2, p.s, p.s);
       ctx.restore();
     }
-    ctx.filter = 'none';
     ctx.globalAlpha = 1;
   }
 }
 
 class Embers extends Layer {
   constructor(canvas, count) {
-    super(canvas);
+    super(canvas, EMBER_SCALE);
     emberSprite ||= makeEmber();
     this.count = Math.round(count * (isMobile ? 0.45 : 1));
     this.parts = Array.from({ length: this.count }, () => this.spawn(true));

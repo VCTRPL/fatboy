@@ -103,24 +103,20 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
       return;
     }
     busy = true;
-    const blur = mobile ? 0 : 1;
     gsap.timeline({ onComplete: () => { busy = false; } })
       .to(out, {
         xPercent: -38 * dir, yPercent: 10, rotation: -16 * dir, scale: 0.62, opacity: 0,
-        filter: blur ? 'blur(10px) drop-shadow(0 30px 40px rgba(0,0,0,.55))' : 'none',
         duration: 0.7, ease: 'power3.in',
       }, 0)
       .to(glow, { scale: 1.35, opacity: 1, duration: 0.45, ease: 'power2.out', yoyo: true, repeat: 1 }, 0.1)
       .to(shadow, { scaleX: 0.5, opacity: 0.3, duration: 0.5, ease: 'power2.in', yoyo: true, repeat: 1 }, 0.1)
       .fromTo(inn, {
         xPercent: 42 * dir, yPercent: -24, rotation: 20 * dir, scale: 1.28, opacity: 0,
-        filter: blur ? 'blur(12px) drop-shadow(0 30px 40px rgba(0,0,0,.55))' : 'none',
       }, {
         xPercent: 0, yPercent: 0, rotation: 0, scale: 1, opacity: 1,
-        filter: blur ? 'blur(0px) drop-shadow(0 30px 40px rgba(0,0,0,.55))' : 'none',
-        duration: 1.15, ease: 'expo.out', clearProps: 'filter',
+        duration: 1.15, ease: 'expo.out',
       }, 0.42)
-      .set(out, { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, clearProps: 'filter' });
+      .set(out, { xPercent: 0, yPercent: 0, rotation: 0, scale: 1 });
     runProgress();
     schedule();
   }

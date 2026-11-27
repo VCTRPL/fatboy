@@ -12,6 +12,7 @@ import { initAtmosphere } from './atmosphere.js';
 import { openStatus } from '../data/site.js';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const isTouch = matchMedia('(pointer: coarse)').matches;
@@ -24,7 +25,7 @@ const HEADER_H = 76;
 /* ---------------- Scroll suave ---------------- */
 function initScroll() {
   if (reduced) return;
-  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -165,16 +166,11 @@ export function initReveals(root = document) {
     once: true,
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, overwrite: true }),
   });
-  root.querySelectorAll('.clip-reveal').forEach((el) => {
-    gsap.to(el, {
-      clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut',
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-    });
-  });
-  root.querySelectorAll('[data-parallax] img').forEach((img) => {
-    gsap.fromTo(img, { yPercent: -7 }, {
-      yPercent: 7, ease: 'none',
-      scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+  // parallax suave no contêiner (a foto interna fica livre para a revelação)
+  root.querySelectorAll('[data-parallax]').forEach((el) => {
+    gsap.fromTo(el, { yPercent: 6 }, {
+      yPercent: -6, ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
   root.querySelectorAll('[data-parallax-bg]').forEach((bg) => {
@@ -183,6 +179,32 @@ export function initReveals(root = document) {
       scrollTrigger: { trigger: bg.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
+}
+
+/* ---------------- Revelação de imagens ---------------- */
+const RI_SELECTOR = '[data-ri], .burger-card__img, .dish__img, .shop-tile, .event-card__media, .about__media figure, .chapter__media, .hl-card, .shop-item .shop-tile';
+let riObserver = null;
+
+/** Prepara imagens para a revelação (cortinas + assentamento). Pode ser chamada de novo após renderizar conteúdo. */
+export function initImageReveal(root = document) {
+  const els = [...root.querySelectorAll(RI_SELECTOR)].filter((el) => !el.classList.contains('ri'));
+  els.forEach((el) => el.classList.add('ri'));
+  if (reduced || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-in', 'is-done'));
+    return;
+  }
+  riObserver ||= new IntersectionObserver((entries) => {
+    const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+    entering
+      .sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.top - rb.top || ra.left - rb.left; })
+      .forEach((el, i) => {
+        el.style.setProperty('--d', Math.min(i * 0.09, 0.45) + 's');
+        el.classList.add('is-in');
+        riObserver.unobserve(el);
+        setTimeout(() => el.classList.add('is-done'), 2300 + i * 90);
+      });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  els.forEach((el) => riObserver.observe(el));
 }
 
 /* ---------------- Botões magnéticos ---------------- */

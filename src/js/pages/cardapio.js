@@ -1,4 +1,4 @@
-import { initCore, initReveals, gsap, ScrollTrigger, reduced, lenis, scrollToTarget, fadeImages } from '../core.js';
+import { initCore, initReveals, initImageReveal, gsap, ScrollTrigger, reduced, lenis, scrollToTarget, fadeImages } from '../core.js';
 import { categories, itemsOf, maisPedidos, findItem, lojinha, img } from '../../data/menu.js';
 import { icon } from '../icons.js';
 
@@ -271,6 +271,7 @@ addEventListener('keydown', (e) => {
 
 /* ======================= Boot ======================= */
 initReveals();
+initImageReveal();
 const initial = fromHash();
 apply({ animate: false });
 if (initial) {

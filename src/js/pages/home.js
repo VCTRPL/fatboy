@@ -1,4 +1,4 @@
-import { initCore, initReveals, gsap, ScrollTrigger, reduced, isTouch, splitWords } from '../core.js';
+import { initCore, initReveals, initImageReveal, gsap, ScrollTrigger, reduced, isTouch, splitWords } from '../core.js';
 import { categories, itemsOf, lojinha, img } from '../../data/menu.js';
 import { events, isPast } from '../../data/events.js';
 import { site, fmtTime } from '../../data/site.js';
@@ -168,8 +168,8 @@ function heroScroll() {
     scrollTrigger: {
       trigger: '.hero',
       start: 'top top',
-      end: () => '+=' + innerHeight * (mobile ? 0.8 : 1.1),
-      pin: '.hero__stage',
+      end: () => '+=' + innerHeight * (mobile ? 0.7 : 1.1),
+      pin: mobile ? false : '.hero__stage',
       scrub: 0.6,
       anticipatePin: 1,
     },
@@ -270,19 +270,7 @@ function initBBQ() {
       },
     });
     track.querySelectorAll('.chapter').forEach((ch) => {
-      const im = ch.querySelector('.chapter__media img');
-      const media = ch.querySelector('.chapter__media');
       const txt = ch.querySelector('.chapter__text');
-      if (im) {
-        gsap.fromTo(media, { clipPath: 'inset(12% 18% 12% 18%)' }, {
-          clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
-          scrollTrigger: { trigger: ch, containerAnimation: tween, start: 'left 95%', end: 'left 35%', scrub: true },
-        });
-        gsap.fromTo(im, { xPercent: 8, scale: 1.25 }, {
-          xPercent: -8, scale: 1.1, ease: 'none',
-          scrollTrigger: { trigger: ch, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
-        });
-      }
       if (txt) {
         gsap.from(txt.children, {
           y: 50, opacity: 0, stagger: 0.08, ease: 'power2.out',
@@ -292,11 +280,8 @@ function initBBQ() {
     });
   });
   mm.add('(max-width: 999px) and (prefers-reduced-motion: no-preference)', () => {
-    track.querySelectorAll('.chapter').forEach((ch) => {
-      const media = ch.querySelector('.chapter__media');
-      if (media) gsap.fromTo(media, { clipPath: 'inset(15% 10% 15% 10%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: media, start: 'top 95%', end: 'top 45%', scrub: true } });
-      const txt = ch.querySelector('.chapter__text');
-      if (txt) gsap.from(txt.children, { y: 40, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: txt, start: 'top 85%', once: true } });
+    track.querySelectorAll('.chapter__text').forEach((txt) => {
+      gsap.from(txt.children, { y: 40, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: txt, start: 'top 85%', once: true } });
     });
   });
   // títulos do capítulo de abertura
@@ -315,6 +300,7 @@ initMarquee();
 initAbout();
 initBBQ();
 initReveals();
+initImageReveal();
 
 const loader = document.querySelector('.loader');
 const bar = loader?.querySelector('.loader__bar span');
