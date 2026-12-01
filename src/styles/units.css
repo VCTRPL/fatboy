@@ -13,7 +13,7 @@
 .unit:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 60px -30px rgba(255, 60, 20, .35); }
 
 .unit__media { position: relative; aspect-ratio: 16 / 10; background: var(--char-3); }
-.unit__media > img { width: 100%; height: 100%; object-fit: cover; }
+.unit__media > img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
 .unit__art { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
 .unit__art img { position: relative; width: 66%; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .6)); transition: transform 1.2s var(--ease); }
 .unit:hover .unit__art img { transform: scale(1.06) rotate(-3deg); }
