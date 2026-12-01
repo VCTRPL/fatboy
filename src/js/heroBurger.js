@@ -124,14 +124,6 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
     slides.forEach((s) => gsap.set(s, { opacity: s === inn ? 1 : 0 }));
   }
 
-  function sparks() {
-    const fx = document.querySelector('.hero .ember-canvas')?._fx;
-    if (!fx?.burst) return;
-    const c = fx.canvas.getBoundingClientRect();
-    const r = spin.getBoundingClientRect();
-    fx.burst(r.left - c.left + r.width / 2, r.top - c.top + r.height * 0.55, r.width, mobile ? 18 : 34);
-  }
-
   function go(next) {
     next = (next + slides.length) % slides.length;
     if (next === current || busy) return;
@@ -148,7 +140,6 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
     if (out) tl.to(out, { xPercent: -130 * dir, rotation: -8 * dir, opacity: 0, duration: D * 0.8, ease: 'power3.in' }, 0);
     tl.fromTo(inn, { xPercent: 130 * dir, rotation: 8 * dir, opacity: 0 },
         { xPercent: 0, rotation: 0, opacity: 1, duration: D, ease: 'power3.out' }, D * 0.45)
-      .add(sparks, D * 0.9)
       .to(shadow, { scaleX: 0.55, opacity: 0.35, duration: D * 0.6, ease: 'power2.out' }, 0)
       .to(shadow, { scaleX: 1, opacity: 0.75, duration: D * 0.8, ease: 'back.out(2)' }, D * 0.7)
       .to(glow, { scale: 1.3, opacity: 1, duration: 0.25, ease: 'power2.out' }, D * 0.8)

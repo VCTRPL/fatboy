@@ -804,6 +804,7 @@ html { overflow-x: clip; }
   animation: glowFlicker 3.2s ease-in-out infinite;
 }
 @keyframes glowFlicker { 0%, 100% { opacity: .9; transform: scale(1); } 35% { opacity: .72; transform: scale(.97); } 60% { opacity: 1; transform: scale(1.03); } }
+.hb-fire { max-width: none; position: absolute; left: -30%; width: 160%; bottom: -14%; height: 178%; z-index: -1; pointer-events: none; }
 .hb-shadow {
   position: absolute; left: 12%; right: 12%; bottom: -7%; height: 12%; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0, 0, 0, .8), rgba(0, 0, 0, 0)); z-index: -1;

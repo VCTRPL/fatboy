@@ -245,11 +245,84 @@ class Embers extends Layer {
   }
 }
 
+
+/** Fogo: chamas que sobem de uma linha de base (atrás do burger do hero). */
+let flameSprites = null;
+function makeFlames() {
+  const s = 96;
+  const stops = ['255,244,200', '255,196,70', '255,110,20', '200,30,0'];
+  return stops.map((rgb) => {
+    const c = document.createElement('canvas');
+    c.width = c.height = s;
+    const g = c.getContext('2d');
+    const gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    gr.addColorStop(0, `rgba(${rgb},1)`);
+    gr.addColorStop(0.4, `rgba(${rgb},.55)`);
+    gr.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, s, s);
+    return c;
+  });
+}
+class Fire extends Layer {
+  constructor(canvas, count) {
+    super(canvas, isMobile ? 0.6 : 0.8);
+    flameSprites ||= makeFlames();
+    this.count = Math.round(count * (isMobile ? 0.55 : 1));
+    this.parts = Array.from({ length: this.count }, () => this.spawn(true));
+    if (reduced) { for (let i = 0; i < 40; i++) this.update(1 / 30, i / 30); this.draw(); }
+  }
+  spawn(initial = false) {
+    const w = this.w || 600;
+    const h = this.h || 500;
+    // base larga (passa das bordas do burger); línguas mais altas nas laterais e no centro
+    const u = Math.random();
+    const edge = Math.abs(u - 0.5) * 2;
+    const tall = 0.55 + 0.45 * Math.max(edge, 1 - edge * 1.6);
+    return {
+      x: w * (0.1 + u * 0.8), y: h * (0.88 - Math.random() * 0.04),
+      vy: -h * (0.55 + Math.random() * 0.5) * tall,
+      vx: (u - 0.5) * -w * 0.05,
+      size: w * (0.028 + Math.random() * 0.03) * (1.1 - edge * 0.3),
+      life: initial ? Math.random() : 0,
+      speed: 1.1 + Math.random() * 0.9,
+      ph: Math.random() * 10,
+    };
+  }
+  update(dt, t) {
+    this.t = t;
+    for (let i = 0; i < this.parts.length; i++) {
+      const p = this.parts[i];
+      p.life += dt * p.speed;
+      if (p.life >= 1) { this.parts[i] = this.spawn(); continue; }
+      p.y += p.vy * dt;
+      p.x += (p.vx + Math.sin(t * 9 + p.ph + p.y * 0.02) * this.w * 0.06) * dt;
+    }
+  }
+  draw() {
+    const { ctx } = this;
+    ctx.clearRect(0, 0, this.w, this.h);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of this.parts) {
+      const l = p.life;
+      const spr = flameSprites[Math.min(3, Math.floor(l * 4))];
+      const s = p.size * (1.15 - l * 0.85);
+      ctx.globalAlpha = (l < 0.1 ? l / 0.1 : 1 - (l - 0.1) / 0.9) * 0.6;
+      ctx.drawImage(spr, p.x - s, p.y - s * 2.2, s * 2, s * 4.4);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+}
+
 export function initAtmosphere(root = document) {
   root.querySelectorAll('canvas[data-smoke]').forEach((c) => {
     if (!c._fx) c._fx = new Smoke(c, +c.dataset.smoke || 12, c.dataset.smokeTint);
   });
   root.querySelectorAll('canvas[data-embers]').forEach((c) => {
     if (!c._fx) c._fx = new Embers(c, +c.dataset.embers || 40);
+  });
+  root.querySelectorAll('canvas[data-fire]').forEach((c) => {
+    if (!c._fx) c._fx = new Fire(c, +c.dataset.fire || 70);
   });
 }
