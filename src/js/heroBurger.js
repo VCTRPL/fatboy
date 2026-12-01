@@ -117,9 +117,6 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
 
   // Transição "giro e transformação": o burger gira no próprio eixo como uma moeda.
   // No instante em que fica de perfil (90°) a foto vira o próximo burger, com faíscas e
-  // pulso de brasa; o giro continua até 360° e ele assenta de frente.
-  // A velocidade é contínua na troca: 1º trecho power2.in (0→90°), 2º power3.out (90→360°),
-  // com d2 = 4,5 × d1 para a velocidade angular coincidir em 90°.
   const T1 = mobile ? 0.26 : 0.3;
   const T2 = T1 * 4.5;
 
@@ -144,22 +141,18 @@ export function createHeroBurger({ reduced = false, mobile = false } = {}) {
     setCaption(next, true);
     if (reduced) { swapTo(inn); return; }
     busy = true;
-    gsap.set(spin, { rotationY: 0 });
-    gsap.timeline({ onComplete: () => { busy = false; gsap.set(spin, { rotationY: 0 }); } })
-      // giro: acelera até ficar de perfil...
-      .to(spin, { rotationY: 90 * dir, duration: T1, ease: 'power2.in' }, 0)
-      // ...troca no perfil...
-      .add(() => { swapTo(inn); sparks(); }, T1)
-      // ...e desacelera até completar a volta
-      .to(spin, { rotationY: 360 * dir, duration: T2, ease: 'power3.out' }, T1)
-      // sobe um pouco enquanto gira e assenta com peso
-      .to(lift, { yPercent: -7, scale: 1.06, duration: T1 + 0.15, ease: 'power2.out' }, 0)
-      .to(lift, { yPercent: 0, scale: 1, duration: T2 - 0.1, ease: 'back.out(2.2)' }, T1 + 0.15)
-      .to(shadow, { scaleX: 0.55, opacity: 0.35, duration: T1 + 0.15, ease: 'power2.out' }, 0)
-      .to(shadow, { scaleX: 1, opacity: 0.75, duration: T2 - 0.1, ease: 'back.out(2.2)' }, T1 + 0.15)
-      // brasa pulsa no momento da transformação
-      .to(glow, { scale: 1.4, opacity: 1, duration: 0.22, ease: 'power2.out' }, T1 - 0.12)
-      .to(glow, { scale: 1, opacity: 0.9, duration: 0.9, ease: 'power2.inOut' }, T1 + 0.1);
+    const out = slides.find((s) => s !== inn && gsap.getProperty(s, 'opacity') > 0);
+    const D = mobile ? 0.75 : 0.95;
+    const tl = gsap.timeline({ onComplete: () => { busy = false; slides.forEach((s) => s !== inn && gsap.set(s, { opacity: 0, xPercent: 0, rotation: 0 })); } });
+    // o atual sai para a esquerda e o próximo chega pela direita
+    if (out) tl.to(out, { xPercent: -130 * dir, rotation: -8 * dir, opacity: 0, duration: D * 0.8, ease: 'power3.in' }, 0);
+    tl.fromTo(inn, { xPercent: 130 * dir, rotation: 8 * dir, opacity: 0 },
+        { xPercent: 0, rotation: 0, opacity: 1, duration: D, ease: 'power3.out' }, D * 0.45)
+      .add(sparks, D * 0.9)
+      .to(shadow, { scaleX: 0.55, opacity: 0.35, duration: D * 0.6, ease: 'power2.out' }, 0)
+      .to(shadow, { scaleX: 1, opacity: 0.75, duration: D * 0.8, ease: 'back.out(2)' }, D * 0.7)
+      .to(glow, { scale: 1.3, opacity: 1, duration: 0.25, ease: 'power2.out' }, D * 0.8)
+      .to(glow, { scale: 1, opacity: 0.9, duration: 0.8, ease: 'power2.inOut' }, D * 1.05);
     runProgress();
     schedule();
   }
