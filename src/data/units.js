@@ -72,7 +72,7 @@ export const units = [
       { icon: 'sun', label: 'Vista para o pôr do sol', source: 'avaliações Google' },
       { icon: 'clock', label: 'De quarta a sexta a partir das 15h', source: 'perfil Google' },
     ],
-    visual: { type: 'burger', img: 'hero-fat-gorgonzola', tone: 'sunset', alt: '' },
+    visual: { type: 'photo', img: 'unidade-mirante', alt: 'Área externa coberta do FatBoy Pocket Mirante ao pôr do sol, com mesas e vista para as montanhas' },
   },
   {
     id: 'celeiro',
@@ -97,7 +97,7 @@ export const units = [
       { icon: 'music', label: 'Música ambiente', source: 'avaliações Google' },
       { icon: 'clock', label: 'Terça a domingo, das 11h30 à meia-noite', source: 'perfil Google' },
     ],
-    visual: { type: 'burger', img: 'hero-fat-cadillac', tone: 'ember', alt: '' },
+    visual: { type: 'photo', img: 'unidade-celeiro', alt: 'Fachada do FatBoy Celeiro com letreiro luminoso, bandeira do Texas e cactos' },
   },
 ].map((u) => ({
   ...u,
