@@ -42,6 +42,10 @@ Todo o conteúdo comercial fica em `src/data/` — **não é preciso mexer no HT
   - `smoke: '12h'` → selo "12h de defumação"; `signature: true` → selo "Assinatura".
 - **`src/data/events.js`** — programação/eventos. Copie um objeto, ajuste `title`, `date` (AAAA-MM-DD), imagem e link.
   Eventos com data passada aparecem automaticamente como "Encerrado".
+- **`src/data/units.js`** — as 3 casas (Quiririm, Pocket Mirante e Celeiro): endereço, coordenadas, link do Google,
+  horários por dia, descrição e estrutura (`amenities`, cada item com a fonte da informação). Alimenta a seção
+  "Nossas casas", o quadro "Hoje nas casas", as abas do contato com mapa, o rodapé e os dados estruturados (SEO).
+  Para nova estrutura confirmada (ex.: estacionamento, espaço kids), acrescente um item em `amenities`.
 - **`src/data/site.js`** — telefone, WhatsApp de reservas, e-mail, Instagram, endereço, coordenadas do mapa e horários.
   Header, rodapé, botões e o status "Aberto agora / Fechado" (fuso de São Paulo) usam estes dados.
 

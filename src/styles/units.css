@@ -1,0 +1,97 @@
+/* ==========================================================================
+   UNIDADES — Quiririm, Pocket Mirante e Celeiro
+   ========================================================================== */
+.units { background: linear-gradient(180deg, var(--ink), var(--char) 30%, var(--char) 70%, var(--ink)); }
+.units__grid { display: grid; gap: 22px; }
+@media (min-width: 760px) { .units__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .units__grid { grid-template-columns: repeat(3, 1fr); } }
+
+.unit {
+  display: flex; flex-direction: column; border-radius: var(--r-md); overflow: hidden; background: var(--char-2);
+  box-shadow: inset 0 0 0 1px var(--line); transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.unit:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 60px -30px rgba(255, 60, 20, .35); }
+
+.unit__media { position: relative; aspect-ratio: 16 / 10; background: var(--char-3); }
+.unit__media > img { width: 100%; height: 100%; object-fit: cover; }
+.unit__art { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.unit__art img { position: relative; width: 66%; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .6)); transition: transform 1.2s var(--ease); }
+.unit:hover .unit__art img { transform: scale(1.06) rotate(-3deg); }
+/* Mirante: pôr do sol */
+.unit__art--sunset { background: radial-gradient(90% 75% at 50% 112%, #ff8a3d 0%, #d9432a 30%, #6a1410 62%, var(--char-2) 100%); }
+.unit__art--sunset::before {
+  content: ''; position: absolute; left: 27%; bottom: 4%; width: 46%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 140, .85), rgba(255, 140, 60, 0) 70%);
+}
+/* Celeiro: brasa */
+.unit__art--ember { background: radial-gradient(80% 70% at 50% 100%, rgba(255, 106, 31, .55), rgba(139, 0, 0, .55) 45%, var(--char-2) 85%); }
+
+.unit__num {
+  position: absolute; z-index: 2; left: 16px; bottom: 8px; font-family: var(--f-display); font-weight: 900; font-size: 3.4rem;
+  line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--white);
+}
+.unit__badge {
+  position: absolute; z-index: 2; top: 14px; left: 14px; padding: 6px 12px; border-radius: var(--r-pill);
+  background: var(--badge-red); color: var(--white); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+}
+
+.unit__body { display: grid; gap: 14px; padding: clamp(20px, 2.4vw, 30px); flex: 1; align-content: start; }
+.unit__kind { font-family: var(--f-display); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; color: var(--red-hot); }
+.unit__body h3 { margin: 0; }
+.unit__status { margin: 0; display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--bone-2); }
+.unit__desc { margin: 0; color: var(--bone-2); }
+
+.unit__amenities { list-style: none; margin: 0; padding: 14px 0; display: grid; gap: 10px; border-block: 1px solid var(--line); }
+.unit__amenities li { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; }
+.unit__amenities .ico { width: 22px; height: 22px; color: var(--red-hot); margin-top: 1px; }
+
+.unit__hours summary {
+  display: flex; align-items: center; gap: 10px; min-height: var(--ctl-sm); cursor: pointer; list-style: none;
+  font-family: var(--f-display); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .9rem;
+}
+.unit__hours summary::-webkit-details-marker { display: none; }
+.unit__hours summary::after { content: '+'; margin-left: auto; font-size: 1.4rem; color: var(--red-hot); transition: transform .4s var(--ease); }
+.unit__hours[open] summary::after { transform: rotate(45deg); }
+.unit__hours summary .ico { color: var(--red-hot); }
+.unit__hours dl { margin: 4px 0 0; display: grid; gap: 6px; font-size: .95rem; }
+.unit__hours dl div { display: flex; justify-content: space-between; gap: 12px; }
+.unit__hours dt { font-weight: 600; }
+.unit__hours dd { margin: 0; color: var(--bone-2); font-variant-numeric: tabular-nums; }
+.unit__hours .is-closed dd { color: var(--muted); }
+
+.unit__address { display: flex; gap: 12px; font-style: normal; color: var(--bone-2); font-size: .95rem; }
+.unit__address .ico { color: var(--red-hot); width: 22px; height: 22px; flex: none; }
+.unit__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: auto; padding-top: 6px; }
+
+.units__note { display: flex; gap: 10px; align-items: flex-start; margin: 28px 0 0; font-size: .9rem; color: var(--muted); }
+.units__note .ico { color: var(--red-hot); flex: none; margin-top: 3px; }
+
+/* Programação: hoje nas casas */
+.today-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.today-list li {
+  display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+.today-list b { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 1.3rem; }
+.today-list li > span:not(.status-dot) { font-variant-numeric: tabular-nums; text-align: right; }
+.today-list small { grid-column: 2 / -1; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.today-list .status-dot { background: rgba(255, 255, 255, .45); }
+.today-list .status-dot.is-open { background: #48d16b; }
+.schedule__more { justify-self: start; color: var(--white); }
+
+/* Contato: abas por unidade */
+.unit-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.unit-tab {
+  display: inline-flex; align-items: center; gap: 10px; min-height: var(--ctl-sm); padding: 0 20px; border-radius: var(--r-pill);
+  font-family: var(--f-display); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .95rem; color: var(--bone-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong); transition: background .3s, color .3s, box-shadow .3s;
+}
+.unit-tab span { font-family: var(--f-west); font-weight: 400; letter-spacing: 0; color: var(--red-hot); font-size: .85rem; }
+.unit-tab:hover { color: var(--bone); box-shadow: inset 0 0 0 1px var(--bone-2); }
+.unit-tab[aria-pressed='true'] { background: var(--red); color: var(--white); box-shadow: none; }
+.unit-tab[aria-pressed='true'] span { color: var(--white); }
+
+/* Rodapé: lista de casas */
+.footer .units-list li a { display: block; line-height: 1.4; }
+.footer .units-list b { color: var(--bone); font-weight: 600; }
+.menu-hero__note { display: block; margin-top: 12px; font-size: .9rem; color: var(--muted); }

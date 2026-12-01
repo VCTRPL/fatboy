@@ -4,12 +4,13 @@ import '@fontsource/big-shoulders-display/latin-900';
 import '@fontsource-variable/manrope';
 import '@fontsource/rye/latin-400';
 import '../styles/main.css';
+import '../styles/units.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { hydrateIcons } from './icons.js';
 import { initAtmosphere } from './atmosphere.js';
-import { openStatus } from '../data/site.js';
+import { allStatus } from '../data/units.js';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -182,7 +183,7 @@ export function initReveals(root = document) {
 }
 
 /* ---------------- Revelação de imagens ---------------- */
-const RI_SELECTOR = '[data-ri], .burger-card__img, .dish__img, .shop-tile, .event-card__media, .about__media figure, .chapter__media, .hl-card, .shop-item .shop-tile';
+const RI_SELECTOR = '[data-ri], .unit__media, .burger-card__img, .dish__img, .shop-tile, .event-card__media, .about__media figure, .chapter__media, .hl-card, .shop-item .shop-tile';
 let riObserver = null;
 
 /** Prepara imagens para a revelação (cortinas + assentamento). Pode ser chamada de novo após renderizar conteúdo. */
@@ -230,7 +231,7 @@ function initMagnetic() {
 
 /* ---------------- Status aberto/fechado ---------------- */
 export function updateOpenStatus() {
-  const st = openStatus();
+  const st = allStatus();
   document.querySelectorAll('[data-open-label]').forEach((el) => (el.textContent = st.label));
   document.querySelectorAll('[data-open-dot]').forEach((el) => el.classList.toggle('is-open', st.open));
   return st;
@@ -254,7 +255,7 @@ export function initCore() {
   initMagnetic();
   initAtmosphere();
   updateOpenStatus();
-  setInterval(updateOpenStatus, 60_000);
+  setInterval(() => { updateOpenStatus(); dispatchEvent(new Event('fatboy:tick')); }, 60_000);
   // fontes carregadas alteram métricas: recalcula gatilhos
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   return { revealPage };

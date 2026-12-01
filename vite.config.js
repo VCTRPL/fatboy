@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 import { site, fullAddress, fmtTime } from './src/data/site.js';
+import { units } from './src/data/units.js';
 
 // Contexto de template: {{chave}} nos HTML/partials é substituído por estes valores.
 const ctx = {
@@ -26,6 +27,33 @@ const ctx = {
   hoursList: site.hours
     .map((h) => `<li><span>${h.label}</span> <span>${h.open} às ${fmtTime(h.close)}</span></li>`)
     .join(''),
+  unitsFooter: units
+    .map((u) => `<li><a href="${u.directionsUrl}" target="_blank" rel="noopener"><b>${u.name}</b><br />${u.street}<br />${u.district}</a></li>`)
+    .join(''),
+  unitsJsonLd: JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'FatBoy Smoke House',
+    url: 'https://www.fatboysmokehouse.com.br/',
+    email: site.email,
+    sameAs: [site.instagram],
+    subOrganization: units.map((u) => ({
+      '@type': 'Restaurant',
+      name: u.name,
+      servesCuisine: ['American BBQ', 'Hambúrguer', 'Churrasco'],
+      menu: 'https://www.fatboysmokehouse.com.br/cardapio.html',
+      telephone: '+55 12 98851-8700',
+      address: { '@type': 'PostalAddress', streetAddress: u.street, addressLocality: 'Taubaté', addressRegion: 'SP', postalCode: u.cep, addressCountry: 'BR' },
+      geo: { '@type': 'GeoCoordinates', latitude: u.lat, longitude: u.lng },
+      hasMap: u.placeUrl,
+      openingHoursSpecification: u.hours.map((h) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][h.day],
+        opens: h.open,
+        closes: h.close === '24:00' ? '23:59' : h.close,
+      })),
+    })),
+  }).replace(/</g, '\\u003c'),
   hoursRows: site.hours
     .map((h) => `<div><span>${h.label}</span><span>${h.open} – ${fmtTime(h.close)}</span></div>`)
     .join(''),

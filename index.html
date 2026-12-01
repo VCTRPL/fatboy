@@ -2,34 +2,14 @@
 <html lang="pt-BR" class="no-js">
   <head>
     <!--include:head-->
-    <title>FatBoy Smoke House — American BBQ em Quiririm, Taubaté</title>
-    <meta name="description" content="FatBoy Smoke House: American BBQ de verdade em Quiririm, Taubaté – SP. Brisket, pork ribs e beef ribs defumados em lenha frutífera, burgers artesanais, drinks e chopp. Reservas pelo WhatsApp." />
+    <title>FatBoy Smoke House — American BBQ em Taubaté · Quiririm, Mirante e Celeiro</title>
+    <meta name="description" content="FatBoy Smoke House: American BBQ de verdade em Taubaté – SP, com três casas: Quiririm, Pocket Mirante e Celeiro. Brisket, pork ribs e beef ribs defumados em lenha frutífera, burgers artesanais, drinks e chopp." />
     <meta property="og:title" content="FatBoy Smoke House — Real Smoke. Real Flavor." />
-    <meta property="og:description" content="Carnes defumadas lentamente em lenha frutífera, burgers suculentos e a cultura texana em Quiririm, Taubaté." />
+    <meta property="og:description" content="Carnes defumadas lentamente em lenha frutífera, burgers suculentos e a cultura texana em três casas em Taubaté." />
     <meta property="og:image" content="/img/hero-mesa-bbq.webp" />
     <link rel="preload" href="/img/hero-fat-bacon.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="preload" href="/img/hero-fat-bacon-sm.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Restaurant",
-        "name": "FatBoy Smoke House",
-        "servesCuisine": ["American BBQ", "Hambúrguer", "Churrasco"],
-        "telephone": "+55 12 98851-8700",
-        "email": "{{email}}",
-        "url": "https://www.fatboysmokehouse.com.br/",
-        "menu": "https://www.fatboysmokehouse.com.br/cardapio.html",
-        "acceptsReservations": "True",
-        "address": { "@type": "PostalAddress", "streetAddress": "{{street}}", "addressLocality": "{{city}}", "addressRegion": "SP", "addressCountry": "BR" },
-        "geo": { "@type": "GeoCoordinates", "latitude": -23.0214615, "longitude": -45.636131 },
-        "openingHoursSpecification": [
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday"], "opens": "17:00", "closes": "23:59" },
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:30", "closes": "23:59" },
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:30", "closes": "18:00" }
-        ],
-        "sameAs": ["{{instagram}}"]
-      }
-    </script>
+    <script type="application/ld+json">{{unitsJsonLd}}</script>
   </head>
   <body data-page="home">
     <div class="loader" aria-hidden="true">
@@ -71,7 +51,7 @@
           <div class="hero__content">
             <div class="hero__meta">
               <div class="hero__intro">
-                <span class="eyebrow">American BBQ · Quiririm</span>
+                <span class="eyebrow">American BBQ · Taubaté</span>
                 <p>Uma experiência BBQ de verdade: carnes defumadas lentamente em lenha frutífera, burgers suculentos e a cultura texana servida com o carinho da nossa família para a sua.</p>
               </div>
               <div class="hero__ctas">
@@ -92,7 +72,7 @@
                 </div>
               </div>
               <div class="hero__scroll" aria-hidden="true">
-                <span class="hero__badge"><span class="status-dot" data-open-dot></span><span data-open-label>Qui a Dom</span></span>
+                <span class="hero__badge"><span class="status-dot" data-open-dot></span><span data-open-label>3 casas em Taubaté</span></span>
                 <span class="line-anim"></span> Rolar
               </div>
               </div>
@@ -140,6 +120,21 @@
               <img src="/img/logo-fatboy.webp" alt="" width="70" height="70" loading="lazy" />
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- ============================== UNIDADES ============================== -->
+      <section class="section units" id="unidades" aria-labelledby="units-title">
+        <div class="wrap">
+          <div class="section-head split">
+            <div>
+              <span class="eyebrow" data-reveal>Nossas casas</span>
+              <h2 class="display h2" id="units-title" data-split>Três casas. <span class="red">Uma fumaça.</span></h2>
+            </div>
+            <p class="lead" data-reveal>O FatBoy cresceu: além do rancho original em Quiririm, tem o Pocket no Mirante e a casa nova no Celeiro. Cada uma com seu jeito, todas com a mesma fumaça.</p>
+          </div>
+          <div class="units__grid" data-units></div>
+          <p class="units__note" data-reveal><i data-icon="star"></i> Estrutura e horários conforme o perfil de cada casa no Google e avaliações de clientes. Na dúvida sobre algum serviço, <a class="link-u" href="{{reservaUrl}}" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p>
         </div>
       </section>
 
@@ -265,9 +260,9 @@
             <div class="events__list" data-events></div>
             <aside class="schedule" data-reveal aria-labelledby="sched-title">
               <span class="eyebrow">Funcionamento</span>
-              <h3 class="display h3" id="sched-title">Quinta a domingo</h3>
-              <ul data-schedule></ul>
-              <p class="status-line"><span class="status-dot" data-open-dot></span><span data-open-label></span></p>
+              <h3 class="display h3" id="sched-title">Hoje nas casas</h3>
+              <ul class="today-list" data-today></ul>
+              <a class="link-u schedule__more" href="#unidades">Horários da semana <i data-icon="arrow"></i></a>
               <a class="btn btn--dark" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Reservar mesa</a>
             </aside>
           </div>
@@ -305,7 +300,7 @@
         <div class="layer wrap">
           <span class="eyebrow center" data-reveal>Reservas</span>
           <h2 class="display h1" id="reserve-title" data-split>Sua mesa <br /><span class="red">tá na brasa.</span></h2>
-          <p class="lead" data-reveal>Reserve pelo WhatsApp e garanta seu lugar no rancho. Quinta e sexta a partir das 17h, sábado e domingo a partir das 11h30.</p>
+          <p class="lead" data-reveal>Chame a gente no WhatsApp, escolha a casa e garanta sua mesa. Os horários de cada unidade estão logo abaixo.</p>
           <div class="reserve__ctas" data-reveal>
             <a class="btn" href="{{reservaUrl}}" target="_blank" rel="noopener" data-magnetic><i data-icon="whatsapp"></i> Reservar pelo WhatsApp</a>
             <a class="btn btn--ghost" href="{{phoneHref}}" data-magnetic><i data-icon="phone"></i> {{phone}}</a>
@@ -321,8 +316,9 @@
               <span class="eyebrow" data-reveal>Contato &amp; localização</span>
               <h2 class="display h2" id="contact-title" data-split>Vem pro <span class="red">rancho.</span></h2>
             </div>
-            <p class="lead" data-reveal>{{street}} — {{district}}, {{city}} – {{state}}. A fumaça mostra o caminho; o mapa também.</p>
+            <p class="lead" data-reveal>Três endereços em Taubaté. Escolha a casa e a fumaça mostra o caminho; o mapa também.</p>
           </div>
+          <div class="unit-tabs" role="group" aria-label="Escolher unidade" data-unit-tabs></div>
           <div class="contact__grid">
             <div class="contact__cards" data-reveal>
               <div class="c-card">
@@ -333,15 +329,15 @@
               </div>
               <div class="c-card">
                 <span class="c-card__ico"><i data-icon="clock"></i></span>
-                <h3 class="c-card__h">Horários</h3>
-                <div class="hours">{{hoursRows}}</div>
-                <p class="status-line"><span class="status-dot" data-open-dot></span><span data-open-label></span></p>
+                <h3 class="c-card__h">Horários · <span data-c-name>Quiririm</span></h3>
+                <div class="hours" data-c-hours></div>
+                <p class="status-line"><span class="status-dot" data-c-dot></span><span data-c-status></span></p>
               </div>
               <div class="c-card">
                 <span class="c-card__ico"><i data-icon="pin"></i></span>
                 <h3 class="c-card__h">Endereço</h3>
-                <p>{{street}}<br />{{district}}, {{city}} – {{state}}</p>
-                <a class="link-u" href="{{directionsUrl}}" target="_blank" rel="noopener">Traçar rota <i data-icon="arrow"></i></a>
+                <p data-c-address></p>
+                <a class="link-u" href="#" target="_blank" rel="noopener" data-c-route>Traçar rota <i data-icon="arrow"></i></a>
               </div>
               <div class="c-card">
                 <span class="c-card__ico"><i data-icon="mail"></i></span>
@@ -352,12 +348,12 @@
             </div>
             <div class="map" data-reveal>
               <div class="map__load"><i data-icon="pin"></i><span>Carregando mapa…</span></div>
-              <iframe data-src="{{mapsEmbedUrl}}" title="Mapa: FatBoy Smoke House em Quiririm, Taubaté" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <iframe data-src="" title="Mapa da unidade FatBoy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
               <div class="map__overlay">
-                <p><b>FatBoy Smoke House</b>{{district}}, {{city}} – {{state}}</p>
+                <p><b data-c-title>FatBoy Quiririm</b><span data-c-district></span></p>
                 <div class="btn-row">
-                  <a class="btn btn--sm btn--ghost" href="{{mapsPlaceUrl}}" target="_blank" rel="noopener">Abrir no Maps</a>
-                  <a class="btn btn--sm" href="{{directionsUrl}}" target="_blank" rel="noopener"><i data-icon="route"></i> Como chegar</a>
+                  <a class="btn btn--sm btn--ghost" href="#" target="_blank" rel="noopener" data-c-place>Abrir no Maps</a>
+                  <a class="btn btn--sm" href="#" target="_blank" rel="noopener" data-c-dir><i data-icon="route"></i> Como chegar</a>
                 </div>
               </div>
             </div>

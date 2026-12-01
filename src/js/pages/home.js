@@ -1,9 +1,9 @@
 import { initCore, initReveals, initImageReveal, gsap, ScrollTrigger, reduced, isTouch, splitWords } from '../core.js';
 import { categories, itemsOf, lojinha, img } from '../../data/menu.js';
 import { events, isPast } from '../../data/events.js';
-import { site, fmtTime } from '../../data/site.js';
 import { icon } from '../icons.js';
 import { createHeroBurger } from '../heroBurger.js';
+import { units, unitStatus, todayHours, hoursTable } from '../../data/units.js';
 
 const mobile = matchMedia('(max-width: 767px)').matches;
 const { revealPage } = initCore();
@@ -90,17 +90,102 @@ function renderEvents() {
             <div>${icon('pin')} ${esc(ev.location)}</div>
           </div>
           <div><a class="btn btn--sm" href="${cta.href}" target="_blank" rel="noopener">${icon('whatsapp')} ${esc(cta.label)}</a></div>
-          ${past ? '<p class="muted" style="font-size:.85rem">Novas turmas e eventos são divulgados aqui e no nosso Instagram.</p>' : ''}
+          ${past ? '<p class="note muted">Novas turmas e eventos são divulgados aqui e no nosso Instagram.</p>' : ''}
         </div>
       </article>`;
     })
     .join('');
 
-  const today = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short' }).format(new Date());
-  const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(today);
-  document.querySelector('[data-schedule]').innerHTML = site.hours
-    .map((h) => `<li class="${h.day === wd ? 'is-today' : ''}"><b>${h.label}</b><span>${h.open} – ${fmtTime(h.close)}</span></li>`)
+}
+
+/* ======================= Unidades ======================= */
+function unitVisual(u) {
+  if (u.visual.type === 'photo') {
+    return `<img src="${img(u.visual.img, 'sm')}" srcset="${img(u.visual.img, 'sm')} 720w, ${img(u.visual.img)} 1400w" sizes="(max-width: 900px) 92vw, 30vw" alt="${esc(u.visual.alt)}" loading="lazy" />`;
+  }
+  return `<div class="unit__art unit__art--${u.visual.tone}"><img src="/img/${u.visual.img}-sm.webp" alt="" loading="lazy" /></div>`;
+}
+
+function renderUnits() {
+  const grid = document.querySelector('[data-units]');
+  grid.innerHTML = units
+    .map((u, i) => `
+      <article class="unit" id="unidade-${u.id}" aria-labelledby="u-${u.id}" data-reveal>
+        <div class="unit__media">
+          ${unitVisual(u)}
+          <span class="unit__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <span class="unit__badge">${esc(u.badge)}</span>
+        </div>
+        <div class="unit__body">
+          <span class="unit__kind">${esc(u.kind)}</span>
+          <h3 class="display h3" id="u-${u.id}">${esc(u.name)}</h3>
+          <p class="unit__status"><span class="status-dot" data-unit-dot="${u.id}"></span><span data-unit-status="${u.id}"></span></p>
+          <p class="unit__desc">${esc(u.description)}</p>
+          <ul class="unit__amenities" aria-label="Estrutura e destaques">
+            ${u.amenities.map((a) => `<li>${icon(a.icon)}<span>${esc(a.label)}</span></li>`).join('')}
+          </ul>
+          <details class="unit__hours">
+            <summary>${icon('clock')} Horários da semana</summary>
+            <dl>${hoursTable(u).map((r) => `<div class="${r.closed ? 'is-closed' : ''}"><dt>${r.days}</dt><dd>${r.hours}</dd></div>`).join('')}</dl>
+          </details>
+          <address class="unit__address">${icon('pin')}<span>${esc(u.street)}<br />${esc(u.district)} · Taubaté – SP · ${esc(u.cep)}</span></address>
+          <div class="unit__ctas">
+            <a class="btn btn--sm" href="${u.directionsUrl}" target="_blank" rel="noopener">${icon('route')} Como chegar</a>
+            <a class="btn btn--sm btn--ghost" href="${u.whatsappUrl}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp</a>
+            <a class="link-u" href="${u.placeUrl}" target="_blank" rel="noopener">Ver no Google ${icon('arrow')}</a>
+          </div>
+        </div>
+      </article>`)
     .join('');
+}
+
+function renderToday() {
+  const list = document.querySelector('[data-today]');
+  list.innerHTML = units
+    .map((u) => {
+      const st = unitStatus(u);
+      const h = todayHours(u);
+      return `<li><span class="status-dot${st.open ? ' is-open' : ''}"></span><b>${esc(u.short)}</b><span>${h || 'Fechado hoje'}</span><small>${esc(st.open ? 'Aberto agora' : st.short.replace(/^abre /, 'abre '))}</small></li>`;
+    })
+    .join('');
+  units.forEach((u) => {
+    const st = unitStatus(u);
+    document.querySelectorAll(`[data-unit-status="${u.id}"]`).forEach((el) => (el.textContent = st.label));
+    document.querySelectorAll(`[data-unit-dot="${u.id}"]`).forEach((el) => el.classList.toggle('is-open', st.open));
+  });
+}
+
+/* contato: abas por unidade (endereço, horários e mapa) */
+let mapReady = false;
+let activeUnit = units[0];
+function selectUnit(id, { focus = false } = {}) {
+  const u = units.find((x) => x.id === id) || units[0];
+  activeUnit = u;
+  document.querySelectorAll('[data-unit-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unitTab === u.id)));
+  document.querySelector('[data-c-name]').textContent = u.short;
+  document.querySelector('[data-c-hours]').innerHTML = hoursTable(u).map((r) => `<div><span>${r.days}</span><span>${r.hours}</span></div>`).join('');
+  const st = unitStatus(u);
+  document.querySelector('[data-c-status]').textContent = st.label;
+  document.querySelector('[data-c-dot]').classList.toggle('is-open', st.open);
+  document.querySelector('[data-c-address]').innerHTML = `${esc(u.street)}<br />${esc(u.district)}, Taubaté – SP`;
+  document.querySelector('[data-c-route]').href = u.directionsUrl;
+  document.querySelector('[data-c-title]').textContent = u.name;
+  document.querySelector('[data-c-district]').textContent = `${u.district}, Taubaté – SP`;
+  document.querySelector('[data-c-place]').href = u.placeUrl;
+  document.querySelector('[data-c-dir]').href = u.directionsUrl;
+  const frame = document.querySelector('.map iframe');
+  frame.dataset.src = u.embedUrl;
+  frame.title = `Mapa: ${u.name}, ${u.district}, Taubaté`;
+  if (mapReady && frame.src !== u.embedUrl) frame.src = u.embedUrl;
+  if (focus) document.querySelector('#contato .map')?.scrollIntoView?.({ block: 'nearest' });
+}
+function initUnitTabs() {
+  const box = document.querySelector('[data-unit-tabs]');
+  box.innerHTML = units
+    .map((u, i) => `<button class="unit-tab" type="button" data-unit-tab="${u.id}" aria-pressed="${i === 0}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(u.short)}</button>`)
+    .join('');
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-unit-tab]'); if (b) selectUnit(b.dataset.unitTab); });
+  selectUnit(units[0].id);
 }
 
 /* ======================= Mapa (carrega sob demanda) ======================= */
@@ -109,6 +194,7 @@ function lazyMap() {
   if (!frame) return;
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
+    mapReady = true;
     frame.src = frame.dataset.src;
     frame.addEventListener('load', () => frame.parentElement.querySelector('.map__load')?.remove(), { once: true });
     io.disconnect();
@@ -294,6 +380,10 @@ heroScroll();
 renderBurgers();
 renderMenuIndex();
 renderEvents();
+renderUnits();
+renderToday();
+initUnitTabs();
+addEventListener('fatboy:tick', () => { renderToday(); selectUnit(activeUnit.id); });
 initRail();
 lazyMap();
 initMarquee();

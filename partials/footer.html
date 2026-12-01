@@ -3,12 +3,12 @@
     <div class="footer__top">
       <div class="footer__brand">
         <img src="/img/logo-fatboy.webp" alt="FatBoy Ranch Smoke House" width="130" height="130" loading="lazy" />
-        <p>American BBQ em Quiririm, Taubaté. Carnes defumadas lentamente em lenha frutífera, com o carinho da nossa família para a sua.</p>
+        <p>American BBQ em Taubaté, em três casas: Quiririm, Pocket Mirante e Celeiro. Carnes defumadas lentamente em lenha frutífera, com o carinho da nossa família para a sua.</p>
         <div class="footer__social">
           <a href="{{instagram}}" target="_blank" rel="noopener" aria-label="Instagram {{instagramHandle}}"><i data-icon="instagram"></i></a>
           <a href="{{reservaUrl}}" target="_blank" rel="noopener" aria-label="WhatsApp de reservas"><i data-icon="whatsapp"></i></a>
           <a href="mailto:{{email}}" aria-label="E-mail"><i data-icon="mail"></i></a>
-          <a href="{{directionsUrl}}" target="_blank" rel="noopener" aria-label="Como chegar"><i data-icon="route"></i></a>
+          <a href="/#unidades" aria-label="Como chegar às unidades"><i data-icon="route"></i></a>
         </div>
       </div>
       <div class="footer__cols">
@@ -18,6 +18,7 @@
             <li><a href="/">Home</a></li>
             <li><a href="/cardapio.html">Cardápio</a></li>
             <li><a href="/#experiencia">Experiência BBQ</a></li>
+            <li><a href="/#unidades">Unidades</a></li>
             <li><a href="/#programacao">Programação</a></li>
             <li><a href="/cardapio.html#lojinha">Lojinha</a></li>
             <li><a href="/#contato">Contato</a></li>
@@ -35,15 +36,14 @@
           </ul>
         </div>
         <div>
-          <h2 class="footer__h">Horários</h2>
-          <ul class="hours-list">{{hoursList}}</ul>
+          <h2 class="footer__h">Nossas casas</h2>
+          <ul class="units-list">{{unitsFooter}}</ul>
         </div>
         <div>
           <h2 class="footer__h">Contato</h2>
           <ul>
             <li><a href="{{reservaUrl}}" target="_blank" rel="noopener">Reservas: {{phone}}</a></li>
             <li><a href="mailto:{{email}}">{{email}}</a></li>
-            <li><a href="{{directionsUrl}}" target="_blank" rel="noopener">{{street}}<br />{{district}}, {{city}} – {{state}}</a></li>
             <li><a href="mailto:{{email}}?subject=Trabalhe%20Conosco">Trabalhe conosco</a></li>
           </ul>
         </div>
@@ -52,7 +52,7 @@
     <div class="footer__mega" aria-hidden="true">Fat Boy</div>
   </div>
   <div class="footer__bottom wrap">
-    <span>© {{year}} FatBoy Smoke House · Quiririm, Taubaté – SP</span>
+    <span>© {{year}} FatBoy Smoke House · Taubaté – SP</span>
     <a class="made-by" href="https://zed-dev.vercel.app" target="_blank" rel="noopener" aria-label="Made by ZED — abrir site do desenvolvedor">
       <span class="made-by__label">Made by</span>
       <span class="made-by__name">ZED</span>
